@@ -1,0 +1,14 @@
+{
+    "name": "ArrowEscape.Editor",
+    "rootNamespace": "ArrowEscape.Editor",
+    "references": ["ArrowEscape.Core", "ArrowEscape.Game"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
