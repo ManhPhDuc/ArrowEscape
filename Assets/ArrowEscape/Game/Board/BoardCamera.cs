@@ -17,6 +17,7 @@ namespace ArrowEscape.Game
 
         [SerializeField] Camera view;
         [SerializeField] RectTransform playArea;
+        [SerializeField] CanvasGroup barShade;
 
         readonly Vector3[] corners = new Vector3[4];
         Vector2 boardSize = Vector2.one;
@@ -121,6 +122,7 @@ namespace ArrowEscape.Game
             Vector2 position = focus - (area.center - screen / 2f) / PixelsPerUnit + shake;
             view.orthographicSize = screen.y / 2f / PixelsPerUnit;
             transform.position = new Vector3(position.x, position.y, -10f);
+            barShade.alpha = (zoom - 1f) * 8f; // hides the part of a zoomed board that runs under the HUD bars
         }
 
         float MaxZoom() => Mathf.Max(LeastZoomRange, ScreenDensity.ToPixels(LargestCellDp) / fittedPixelsPerUnit);

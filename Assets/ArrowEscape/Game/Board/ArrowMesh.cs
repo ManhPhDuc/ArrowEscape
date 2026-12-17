@@ -20,8 +20,8 @@ namespace ArrowEscape.Game
 
         const float LipHeight = 0.075f;
         const float LipShade = 0.68f;
-        const float OutlineWidth = 0.1f;
-        static readonly Color32 OutlineColor = new Color32(0xFF, 0xC2, 0x1A, 0xFF);
+        const float OutlineWidth = 0.11f;
+        static readonly Color32 OutlineColor = new Color32(0x1E, 0x2B, 0x4A, 0xFF);
 
         static readonly List<Vector3> Vertices = new List<Vector3>();
         static readonly List<Vector4> Shape = new List<Vector4>();

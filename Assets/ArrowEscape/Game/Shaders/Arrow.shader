@@ -73,7 +73,7 @@ Shader "ArrowEscape/Arrow"
             fixed4 frag(Varyings i) : SV_Target
             {
                 float d = i.uv.z > 0.5 ? head(i.uv.xy) : body(i.uv.xy);
-                d -= i.uv.w * (0.7 + 0.3 * sin(_Time.y * 8));
+                d -= i.uv.w * (0.65 + 0.35 * sin(_Time.y * 8));
                 float pixel = max(length(float2(ddx(d), ddy(d))), 1e-5);
                 fixed4 color = i.color;
                 color.a *= saturate(0.5 - d / pixel);
