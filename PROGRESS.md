@@ -5,9 +5,9 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | Mốc | Việc | Issue | Trạng thái | Bằng chứng |
 |---|---|---|---|---|
 | M1 | Core: mô hình, luật, JSON, GameSession | #1 | In progress | |
-| M1 | Solver, replay, Difficulty Analyzer | #2 | Todo | |
-| M1 | Seeded Generator và 12 màn campaign | #3 | Todo | |
-| M1 | CLI .NET và benchmark 200 màn | #4 | Todo | |
+| M1 | Solver, replay, Difficulty Analyzer | #2 | In progress | |
+| M1 | Seeded Generator và 12 màn campaign | #3 | In progress | |
+| M1 | CLI .NET và benchmark 200 màn | #4 | In progress | |
 | M2 | Bàn chơi: mesh, animation, camera, chạm | #5 | In progress | |
 | M2 | HUD, popup, hỗ trợ, âm thanh, lưu ván | #6 | In progress | |
 | M2 | Level Lab trong Editor | #7 | Todo | |
