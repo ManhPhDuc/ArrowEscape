@@ -8,8 +8,6 @@ namespace ArrowEscape.Core
     {
         /// <summary>Campaign index the player is on, from 0.</summary>
         public int CurrentLevel;
-        /// <summary>Highest campaign index the player may open.</summary>
-        public int HighestUnlocked;
         /// <summary>Attempt in progress, or null.</summary>
         public SessionSnapshot Session;
     }
@@ -22,8 +20,7 @@ namespace ArrowEscape.Core
         {
             var json = new StringBuilder("{");
             Append(json, "format", FormatVersion).Append(',');
-            Append(json, "currentLevel", data.CurrentLevel).Append(',');
-            Append(json, "highestUnlocked", data.HighestUnlocked).Append(",\"session\":");
+            Append(json, "currentLevel", data.CurrentLevel).Append(",\"session\":");
             SessionSnapshot session = data.Session;
             if (session == null)
             {
@@ -53,11 +50,9 @@ namespace ArrowEscape.Core
                 data = new SaveData
                 {
                     CurrentLevel = root.Int("currentLevel"),
-                    HighestUnlocked = root.Int("highestUnlocked"),
                     Session = ReadSession(root.ObjectOrNull("session"))
                 };
-                if (root.Int("format") == FormatVersion && data.CurrentLevel >= 0
-                    && data.HighestUnlocked >= data.CurrentLevel)
+                if (root.Int("format") == FormatVersion && data.CurrentLevel >= 0)
                 {
                     return true;
                 }

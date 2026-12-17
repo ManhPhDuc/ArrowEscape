@@ -50,7 +50,7 @@ namespace ArrowEscape.Tests
             if (_mode == "demo")
             {
                 Time.captureFramerate = 30;
-                SaveStore.Write(new SaveData { CurrentLevel = 0, HighestUnlocked = 11 });
+                SaveStore.Write(new SaveData { CurrentLevel = 0 });
             }
             DontDestroyOnLoad(new GameObject("Smoke Test", typeof(SmokeTest)));
         }
@@ -222,7 +222,7 @@ namespace ArrowEscape.Tests
             yield return UntilPopup();
             yield return new WaitForSeconds(1.2f);
 
-            SaveStore.Write(new SaveData { CurrentLevel = 6, HighestUnlocked = 11 });
+            SaveStore.Write(new SaveData { CurrentLevel = 6 });
             UnityEngine.SceneManagement.SceneManager.LoadScene(0);
             yield return null;
             yield return null;

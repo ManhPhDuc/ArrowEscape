@@ -145,10 +145,9 @@ namespace ArrowEscape.Tests
             _session.TryFreeze();
             _session.Tick(400);
 
-            var save = new SaveData { CurrentLevel = 3, HighestUnlocked = 5, Session = _session.Capture() };
+            var save = new SaveData { CurrentLevel = 3, Session = _session.Capture() };
             Assert.That(SaveJson.TryRead(SaveJson.Write(save), out SaveData read), Is.True);
             Assert.That(read.CurrentLevel, Is.EqualTo(3));
-            Assert.That(read.HighestUnlocked, Is.EqualTo(5));
             Assert.That(GameSession.TryRestore(Boards.Chain(), read.Session, out GameSession restored, out _), Is.True);
 
             Assert.That(restored.Status, Is.EqualTo(SessionStatus.Playing));
@@ -205,11 +204,10 @@ namespace ArrowEscape.Tests
         [TestCase(null)]
         [TestCase("")]
         [TestCase("{\"format\":1")]
-        [TestCase("{\"format\":2,\"currentLevel\":0,\"highestUnlocked\":0,\"session\":null}")]
-        [TestCase("{\"format\":1,\"currentLevel\":-1,\"highestUnlocked\":0,\"session\":null}")]
-        [TestCase("{\"format\":1,\"currentLevel\":2,\"highestUnlocked\":1,\"session\":null}")]
-        [TestCase("{\"format\":1,\"currentLevel\":0,\"highestUnlocked\":0,\"session\":{}}")]
-        [TestCase("{\"format\":1,\"currentLevel\":0,\"highestUnlocked\":0,\"session\":7}")]
+        [TestCase("{\"format\":2,\"currentLevel\":0,\"session\":null}")]
+        [TestCase("{\"format\":1,\"currentLevel\":-1,\"session\":null}")]
+        [TestCase("{\"format\":1,\"currentLevel\":0,\"session\":{}}")]
+        [TestCase("{\"format\":1,\"currentLevel\":0,\"session\":7}")]
         public void A_broken_save_is_refused_without_an_exception(string json)
         {
             Assert.That(SaveJson.TryRead(json, out SaveData data), Is.False);

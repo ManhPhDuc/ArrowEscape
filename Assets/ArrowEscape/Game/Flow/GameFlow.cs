@@ -219,7 +219,6 @@ namespace ArrowEscape.Game
             if (_labLevel == null)
             {
                 _save.CurrentLevel = isLast ? 0 : _save.CurrentLevel + 1;
-                _save.HighestUnlocked = Mathf.Max(_save.HighestUnlocked, _save.CurrentLevel);
             }
             StartCoroutine(ShowWin(isLast));
         }
