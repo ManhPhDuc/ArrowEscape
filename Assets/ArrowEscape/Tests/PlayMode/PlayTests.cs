@@ -165,6 +165,26 @@ namespace ArrowEscape.Tests
             Assert.AreEqual("level-02", Session.Level.Id);
         }
 
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator A_lab_level_is_played_without_touching_the_save()
+        {
+            const string key = "ArrowEscape.LevelLab.Json"; // written by the Level Lab window
+            UnityEditor.SessionState.SetString(key, Resources.Load<TextAsset>("Campaign/level-03").text);
+            try
+            {
+                yield return OpenGame();
+                Assert.AreEqual("level-03", Session.Level.Id);
+                yield return Tap(ScreenOf(FreeArrow()));
+                Assert.IsFalse(File.Exists(SaveStore.FilePath));
+            }
+            finally
+            {
+                UnityEditor.SessionState.EraseString(key);
+            }
+        }
+#endif
+
         void AssertUntouched(int arrowCount)
         {
             Assert.AreEqual(arrowCount, Session.Board.RemainingCount);

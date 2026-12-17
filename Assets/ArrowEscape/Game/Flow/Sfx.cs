@@ -42,7 +42,7 @@ namespace ArrowEscape.Game
             clips = new AudioClip[Enum.GetValues(typeof(Sound)).Length];
             Add(Sound.Tap, 0.07f, t => Tone(t, 620f, 620f, 0.07f) * 0.5f);
             Add(Sound.Release, 0.26f, t => Tone(t, 420f, 1250f, 0.26f) * 0.45f + Hiss(t, 0.26f) * 0.10f);
-            Add(Sound.Blocked, 0.24f, t => Tone(t, 190f, 85f, 0.24f) * 0.9f + Hiss(t, 0.05f) * 0.35f);
+            Add(Sound.Blocked, 0.24f, t => Tone(t, 190f, 85f, 0.24f) * 0.75f + Hiss(t, 0.05f) * 0.3f);
             Add(Sound.Hint, 0.5f, t => Notes(t, 0.09f, 0.32f, 784f, 1047f, 1319f) * 0.4f);
             Add(Sound.Freeze, 0.7f, t => Notes(t, 0.06f, 0.4f, 2637f, 2093f, 1760f, 1397f) * 0.25f + Hiss(t, 0.6f) * 0.08f);
             Add(Sound.Win, 1.1f, t => Notes(t, 0.11f, 0.55f, 523f, 659f, 784f, 1047f, 1319f) * 0.4f);

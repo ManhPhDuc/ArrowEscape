@@ -49,7 +49,7 @@ namespace ArrowEscape.Game
             boardSize = newBoardSize;
             focus = Vector2.zero;
             zoom = 1f;
-            LateUpdate();
+            Place();
         }
 
         public void Pan(Vector2 screenDelta)
@@ -109,12 +109,15 @@ namespace ArrowEscape.Game
             glide = null;
         }
 
-        void LateUpdate()
+        void LateUpdate() => Place();
+
+        void Place()
         {
             // An overlay canvas measures its corners in screen pixels. Reading them every frame covers rotation, resizing and safe area changes.
             playArea.GetWorldCorners(corners);
             area = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
-            fittedPixelsPerUnit = Mathf.Min(area.width / boardSize.x, area.height / boardSize.y, LargestFittedCell * playArea.lossyScale.x);
+            fittedPixelsPerUnit = Mathf.Min(area.width / boardSize.x, area.height / boardSize.y);
+            fittedPixelsPerUnit = Mathf.Min(fittedPixelsPerUnit, LargestFittedCell * playArea.lossyScale.x);
             zoom = Mathf.Clamp(zoom, 1f, MaxZoom());
             focus = Clamp(focus);
 

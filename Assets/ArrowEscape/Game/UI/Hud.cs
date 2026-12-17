@@ -55,7 +55,7 @@ namespace ArrowEscape.Game
             shownSeconds = -1;
             shownFreezeSeconds = -1;
             ShowFrozen(session.IsFrozen);
-            LateUpdate();
+            Refresh();
         }
 
         /// <summary>Breaks the heart that the session has just taken away.</summary>
@@ -64,9 +64,12 @@ namespace ArrowEscape.Game
         // Runs after GameFlow has moved the session on, so the bars never lag a frame behind.
         void LateUpdate()
         {
-            if (session == null)
-                return;
+            if (session != null)
+                Refresh();
+        }
 
+        void Refresh()
+        {
             int seconds = CeilToSeconds(session.TimeLeftMs);
             if (seconds != shownSeconds)
             {
