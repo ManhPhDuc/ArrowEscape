@@ -23,6 +23,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - Trọng số và mốc của Structural Score: 35/35/20/10, độ sâu 16, số mũi tên 60, nhãn từ 45 và 60.
 - Cách sinh màn: đặt mũi tên theo thứ tự ngược với lời giải.
 - Cách bot nhìn bàn và tỷ lệ nhìn sót.
+- Ảnh UI: phong cách, prompt, và việc vẽ nút, khung, nền bằng script thay vì dùng ảnh AI.
 - Built-in Render Pipeline vì game chỉ vẽ mesh phẳng. Input System vì test có thể bơm thao tác chạm ảo qua đúng đường input của game.
 
 ## Nhật ký việc
@@ -63,3 +64,12 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Chỉnh sửa:** tăng tỷ lệ nhìn sót của bot vì tỷ lệ thua dồn về 0 thì không xếp hạng được màn. Công thức analyzer giữ nguyên từ trước lần chạy đầu.
 - **Lần chạy chính thức:** tương quan +0,95, riêng số mũi tên +0,91, giữ cố định số mũi tên thì còn +0,83. Chạy hai lần cho cùng một file CSV.
 - **Giới hạn:** bot đơn giản nên tương quan cao là điều dễ đoán. Bot không thua vì hết giờ lần nào, nên benchmark chưa nói được gì về Time Pressure. Kết quả chưa thay được người chơi thật.
+
+### 01:20 đến 01:30 · Bộ ảnh UI
+
+- **Agent:** Claude Opus 5.5 xhigh, nhánh riêng `t3/ui-art-set`. Model ảnh: `gpt-image-2.6` qua Yonsepo.
+- **Việc:** nền, nút, khung popup, icon HUD, ảnh thắng/thua, icon ứng dụng.
+- **File:** `Assets/ArrowEscape/Art/UI`, `tools/art`, prompt đầy đủ trong `docs/ART_PROMPTS.md`.
+- **Kết quả:** 9 ảnh được tạo, 3 ảnh bị loại. Icon ứng dụng đầu tiên giống ký hiệu "mở cửa sổ mới", hai ảnh nền bị cắt mất chi tiết trên máy dài hoặc tablet. Nền, nút và khung cuối cùng vẽ bằng script để cắt 9 mảnh cho sạch.
+- **Kiểm chứng:** agent và luồng chính đều mở ảnh xem trên nền sáng, nền xanh đậm và ở cỡ 48 px. Lúc này chưa xem trong Unity.
+- **Giới hạn:** script tạo ảnh trong repo là bản viết gọn lại và mới chạy với phản hồi giả. Các ảnh thật do một bản nháp tương tự tạo ra. Ảnh gốc không nằm trong repo.
