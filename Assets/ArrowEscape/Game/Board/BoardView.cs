@@ -53,8 +53,9 @@ namespace ArrowEscape.Game
 
             Level level = session.Level;
             cells.localPosition = new Vector3((1 - level.Width) / 2f, (1 - level.Height) / 2f);
-            card.transform.localScale = CardSize + Vector2.one * (2f * ShadowMargin);
             DrawCard();
+            Vector3 cardScale = CardSize + Vector2.one * (2f * ShadowMargin);
+            Tween.Run(this, AppearSeconds, t => card.transform.localScale = cardScale * Mathf.LerpUnclamped(0.92f, 1f, Tween.Pop(t)));
 
             foreach (Arrow arrow in level.Arrows)
             {
@@ -137,7 +138,7 @@ namespace ArrowEscape.Game
             if (hint != shownHint)
                 ShowHint(hint);
 
-            float target = session.IsFrozen ? 1f : 0f;
+            float target = session.IsFrozen && !session.IsOver ? 1f : 0f;
             if (frost != target)
             {
                 frost = Mathf.MoveTowards(frost, target, FrostPerSecond * Time.deltaTime);
@@ -167,7 +168,7 @@ namespace ArrowEscape.Game
             Tween.Run(this, 0.35f, t =>
             {
                 impact.transform.localScale = Vector3.one * Mathf.Lerp(0.7f, 1.7f, Tween.EaseOut(t));
-                impact.color = new Color(Palette.Alert.r, Palette.Alert.g, Palette.Alert.b, 1f - t * t);
+                impact.color = new Color(1f, 1f, 1f, 1f - t * t);
             }, () => impact.enabled = false);
         }
 

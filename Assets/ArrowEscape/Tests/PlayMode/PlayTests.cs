@@ -30,8 +30,8 @@ namespace ArrowEscape.Tests
 
         public override void TearDown()
         {
+            // The path stays on the test file: the scene is still open and saves once more when it closes.
             File.Delete(SaveStore.FilePath);
-            SaveStore.FilePath = null;
             base.TearDown();
         }
 
@@ -56,6 +56,26 @@ namespace ArrowEscape.Tests
             yield return Touch(1, TouchPhase.Moved, at);
             yield return Touch(1, TouchPhase.Ended, at);
             AssertUntouched(count);
+        }
+
+        [UnityTest]
+        public IEnumerator A_mouse_can_click_and_zoom()
+        {
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            yield return OpenGame();
+            int count = Session.Board.RemainingCount;
+            BoardCamera boardCamera = Object.FindFirstObjectByType<BoardCamera>();
+            float before = boardCamera.PixelsPerUnit;
+            Set(mouse.position, ScreenOf(FreeArrow()));
+            Press(mouse.leftButton);
+            yield return null;
+            Release(mouse.leftButton);
+            yield return null;
+            Set(mouse.scroll, new Vector2(0f, 1f));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(count - 1, Session.Board.RemainingCount);
+            Assert.Greater(boardCamera.PixelsPerUnit, before);
         }
 
         [UnityTest]

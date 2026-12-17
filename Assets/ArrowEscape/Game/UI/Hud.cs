@@ -77,8 +77,9 @@ namespace ArrowEscape.Game
                 clockText.SetText("{0}:{1:00}", seconds / 60, seconds % 60);
             }
 
-            if (session.IsFrozen != shownFrozen)
-                ShowFrozen(session.IsFrozen);
+            bool frozen = session.IsFrozen && !session.IsOver;
+            if (frozen != shownFrozen)
+                ShowFrozen(frozen);
             int freezeSeconds = CeilToSeconds(session.FreezeLeftMs);
             if (freezeSeconds != shownFreezeSeconds)
             {
@@ -86,15 +87,15 @@ namespace ArrowEscape.Game
                 freezeText.SetText("{0}s", freezeSeconds);
             }
 
-            bool low = !session.IsFrozen && !session.IsOver && session.TimeLeftMs < LowTimeMs;
+            bool low = !frozen && !session.IsOver && session.TimeLeftMs < LowTimeMs;
             float beat = low ? Mathf.Pow(Mathf.Sin(session.TimeLeftMs / 1000f * Mathf.PI), 4f) : 0f;
             clock.localScale = Vector3.one * (1f + 0.06f * beat);
-            clockPill.color = session.IsFrozen ? frozenPillColor : Color.Lerp(pillColor, Palette.Alert, low ? 0.1f + 0.2f * beat : 0f);
-            clockText.color = session.IsFrozen ? frozenTimeColor : low ? Palette.Alert : timeColor;
+            clockPill.color = frozen ? frozenPillColor : Color.Lerp(pillColor, Palette.Alert, low ? 0.1f + 0.2f * beat : 0f);
+            clockText.color = frozen ? frozenTimeColor : low ? Palette.Alert : timeColor;
 
             bool hintActive = session.HintedArrow != GameSession.NoArrow;
             hint.Show(session.HintsLeft, session.HintsLeft > 0 || hintActive, hintActive);
-            freeze.Show(session.FreezesLeft, session.FreezesLeft > 0 && !session.IsFrozen, session.IsFrozen);
+            freeze.Show(session.FreezesLeft, session.FreezesLeft > 0 && !frozen, frozen);
         }
 
         void ShowFrozen(bool frozen)
