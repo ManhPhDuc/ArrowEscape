@@ -4,6 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/ArrowEscape/Scenes/Main.unity
+    guid: aff3a2e87f5c541a394b9fc57687194f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
