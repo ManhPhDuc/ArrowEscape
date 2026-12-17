@@ -1,0 +1,14 @@
+{
+    "name": "ArrowEscape.Tests.Smoke",
+    "rootNamespace": "ArrowEscape.Tests",
+    "references": ["ArrowEscape.Core", "ArrowEscape.Game", "Unity.InputSystem", "UnityEngine.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": ["ARROW_SMOKE"],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
