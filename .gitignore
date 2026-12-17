@@ -30,3 +30,6 @@ TestResults/
 .DS_Store
 /.audit/
 /artifacts/
+
+# Unity writes this on its own when a scene template opens
+/ProjectSettings/SceneTemplateSettings.json
