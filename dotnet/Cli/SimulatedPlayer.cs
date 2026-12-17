@@ -13,8 +13,8 @@ namespace ArrowEscape.Cli
         public const int FindArrowMs = 400;
         public const int ScanCellMs = 60;
         public const int TapMs = 250;
-        public const int OverlookBasePermille = 10;
-        public const int OverlookPerCellPermille = 5;
+        public const int OverlookBasePermille = 30;
+        public const int OverlookPerCellPermille = 15;
         /// <summary>Chance to look next at the obstacle just seen. Otherwise any arrow left on the board.</summary>
         public const int FollowObstaclePercent = 60;
 

@@ -1,0 +1,21 @@
+200 levels, not filtered by score. 400 simulated games per level.
+
+Loss rate: min 0.0%, median 9.6%, max 76.5%. Levels never lost: 8. Levels always lost: 0.
+Losses by hearts: 15003. Losses by time: 0.
+
+Normal: 98 levels, mean loss rate 4.1%
+Hard: 72 levels, mean loss rate 23.1%
+SuperHard: 30 levels, mean loss rate 56.2%
+
+Spearman correlation with loss rate
+  structural score           +0.95
+  arrow count alone          +0.91
+  depth alone                +0.88
+  openness alone             -0.75
+  structural score, with arrow count held fixed (partial)  +0.83
+
+Inside groups of similar arrow count
+  10 to 22 arrows: +0.80 (50 levels)
+  22 to 30 arrows: +0.83 (50 levels)
+  30 to 42 arrows: +0.85 (50 levels)
+  42 to 74 arrows: +0.91 (50 levels)

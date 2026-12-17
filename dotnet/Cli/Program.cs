@@ -59,7 +59,6 @@ namespace ArrowEscape.Cli
         {
             uint seed = options.UInt("seed");
             GeneratorConfig config = GeneratorConfig.For(seed, ParseDifficulty(options.Required("difficulty")));
-            config.Id = "generated-" + seed;
             config.Width = options.Int("width", config.Width);
             config.Height = options.Int("height", config.Height);
             config.TimeLimitSeconds = options.Int("time", config.TimeLimitSeconds);

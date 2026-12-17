@@ -11,5 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Core/ArrowEscape.Core.csproj" />
+    <ProjectReference Include="../Cli/ArrowEscape.Cli.csproj" />
   </ItemGroup>
 </Project>
