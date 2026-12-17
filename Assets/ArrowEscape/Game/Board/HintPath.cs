@@ -6,10 +6,10 @@ namespace ArrowEscape.Game
     /// <summary>The moving chevrons between a hinted arrow and the edge of the board.</summary>
     public sealed class HintPath : MonoBehaviour
     {
-        static readonly int ColorId = Shader.PropertyToID("_Color");
-        static readonly int LengthId = Shader.PropertyToID("_Length");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int LengthId = Shader.PropertyToID("_Length");
 
-        [SerializeField] MeshRenderer line;
+        [SerializeField] private MeshRenderer line;
 
         public void Show(Arrow arrow, float length)
         {

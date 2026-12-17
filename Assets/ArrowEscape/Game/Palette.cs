@@ -8,14 +8,14 @@ namespace ArrowEscape.Game
     {
         public static readonly Color Alert = new Color32(0xF0, 0x2D, 0x3A, 0xFF);
 
-        static readonly Color Orange = new Color32(0xFF, 0x8A, 0x14, 0xFF);
-        static readonly Color Blue = new Color32(0x2A, 0x5B, 0xFF, 0xFF);
-        static readonly Color Green = new Color32(0x17, 0xB8, 0x8F, 0xFF);
-        static readonly Color Magenta = new Color32(0xC9, 0x1A, 0x70, 0xFF);
+        private static readonly Color Orange = new Color32(0xFF, 0x8A, 0x14, 0xFF);
+        private static readonly Color Blue = new Color32(0x2A, 0x5B, 0xFF, 0xFF);
+        private static readonly Color Green = new Color32(0x17, 0xB8, 0x8F, 0xFF);
+        private static readonly Color Magenta = new Color32(0xC9, 0x1A, 0x70, 0xFF);
 
-        static readonly Color Normal = new Color32(0x2B, 0x7D, 0x6C, 0xFF);
-        static readonly Color Hard = new Color32(0xC7, 0x5A, 0x00, 0xFF);
-        static readonly Color SuperHard = new Color32(0xB0, 0x1E, 0x3C, 0xFF);
+        private static readonly Color Normal = new Color32(0x2B, 0x7D, 0x6C, 0xFF);
+        private static readonly Color Hard = new Color32(0xC7, 0x5A, 0x00, 0xFF);
+        private static readonly Color SuperHard = new Color32(0xB0, 0x1E, 0x3C, 0xFF);
 
         /// <summary>The four hues stay apart under simulated protanopia, deuteranopia and tritanopia.</summary>
         public static Color For(Direction direction)

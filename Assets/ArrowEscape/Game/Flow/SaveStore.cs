@@ -8,13 +8,13 @@ namespace ArrowEscape.Game
     /// <summary>Reads and writes the save file. A failure here is logged and never stops the game.</summary>
     public static class SaveStore
     {
-        static string path;
+        private static string _path;
 
         /// <summary>Tests point this at a file of their own before the scene loads.</summary>
         public static string FilePath
         {
-            get => path ??= Path.Combine(Application.persistentDataPath, "save.json");
-            set => path = value;
+            get => _path ??= Path.Combine(Application.persistentDataPath, "save.json");
+            set => _path = value;
         }
 
         /// <summary>The saved progress, or a new one when there is none or it cannot be read.</summary>
@@ -23,7 +23,9 @@ namespace ArrowEscape.Game
             try
             {
                 if (File.Exists(FilePath) && SaveJson.TryRead(File.ReadAllText(FilePath), out SaveData data))
+                {
                     return data;
+                }
             }
             catch (Exception problem) when (problem is IOException || problem is UnauthorizedAccessException)
             {
@@ -40,9 +42,13 @@ namespace ArrowEscape.Game
             {
                 File.WriteAllText(temporary, SaveJson.Write(data));
                 if (File.Exists(FilePath))
+                {
                     File.Replace(temporary, FilePath, null);
+                }
                 else
+                {
                     File.Move(temporary, FilePath);
+                }
             }
             catch (Exception problem) when (problem is IOException || problem is UnauthorizedAccessException)
             {

@@ -11,35 +11,35 @@ namespace ArrowEscape.Game
     /// </summary>
     public sealed class GameFlow : MonoBehaviour
     {
-        const float OutOfHeartsDelay = 0.75f;
-        const float WinDelay = 0.45f;
-        const float CelebrationSeconds = 1.1f;
-        const float FingerRadiusDp = 24f;
+        private const float OutOfHeartsDelay = 0.75f;
+        private const float WinDelay = 0.45f;
+        private const float CelebrationSeconds = 1.1f;
+        private const float FingerRadiusDp = 24f;
 
-        [SerializeField] BoardView board;
-        [SerializeField] BoardCamera boardCamera;
-        [SerializeField] BoardInput input;
-        [SerializeField] Hud hud;
-        [SerializeField] Popup pausePopup;
-        [SerializeField] Popup winPopup;
-        [SerializeField] Popup losePopup;
-        [SerializeField] Sfx sfx;
-        [SerializeField] Sprite winArt;
-        [SerializeField] Sprite outOfHeartsArt;
-        [SerializeField] Sprite outOfTimeArt;
+        [SerializeField] private BoardView board;
+        [SerializeField] private BoardCamera boardCamera;
+        [SerializeField] private BoardInput input;
+        [SerializeField] private Hud hud;
+        [SerializeField] private Popup pausePopup;
+        [SerializeField] private Popup winPopup;
+        [SerializeField] private Popup losePopup;
+        [SerializeField] private Sfx sfx;
+        [SerializeField] private Sprite winArt;
+        [SerializeField] private Sprite outOfHeartsArt;
+        [SerializeField] private Sprite outOfTimeArt;
 
-        TextAsset[] campaign;
-        SaveData save;
-        GameSession session;
-        Level labLevel;
-        float unspentMs;
+        private TextAsset[] _campaign;
+        private SaveData _save;
+        private GameSession _session;
+        private Level _labLevel;
+        private float _unspentMs;
 
-        public GameSession Session => session;
+        public GameSession Session => _session;
 
         /// <summary>The player may act and the clock runs. Popups need no check here, because each of them goes with a session status.</summary>
-        public bool IsPlaying => session != null && session.Status == SessionStatus.Playing && !board.IsAppearing;
+        public bool IsPlaying => _session != null && _session.Status == SessionStatus.Playing && !board.IsAppearing;
 
-        void Awake()
+        private void Awake()
         {
             Application.targetFrameRate = 60;
             pausePopup.Close();
@@ -56,57 +56,64 @@ namespace ArrowEscape.Game
             losePopup.PrimaryButton.onClick.AddListener(OnStartLevel);
         }
 
-        void Start()
+        private void Start()
         {
-            campaign = Resources.LoadAll<TextAsset>("Campaign");
-            Array.Sort(campaign, (a, b) => string.CompareOrdinal(a.name, b.name));
-            labLevel = ReadLabLevel();
-            save = labLevel == null ? SaveStore.Load() : new SaveData();
-            save.CurrentLevel = Mathf.Clamp(save.CurrentLevel, 0, campaign.Length - 1);
-            StartLevel(save.Session);
+            _campaign = Resources.LoadAll<TextAsset>("Campaign");
+            Array.Sort(_campaign, (a, b) => string.CompareOrdinal(a.name, b.name));
+            _labLevel = ReadLabLevel();
+            _save = _labLevel == null ? SaveStore.Load() : new SaveData();
+            _save.CurrentLevel = Mathf.Clamp(_save.CurrentLevel, 0, _campaign.Length - 1);
+            StartLevel(_save.Session);
         }
 
-        static Level ReadLabLevel()
+        private static Level ReadLabLevel()
         {
 #if UNITY_EDITOR
             string json = UnityEditor.SessionState.GetString("ArrowEscape.LevelLab.Json", "");
             if (json.Length > 0)
+            {
                 return LevelJson.Read(json);
+            }
 #endif
             return null;
         }
 
         /// <summary>Starts the current level, from the snapshot if it fits the level and from the beginning otherwise.</summary>
-        void StartLevel(SessionSnapshot snapshot)
+        private void StartLevel(SessionSnapshot snapshot)
         {
             StopAllCoroutines();
-            Level level = labLevel ?? LevelJson.Read(campaign[save.CurrentLevel].text);
+            Level level = _labLevel ?? LevelJson.Read(_campaign[_save.CurrentLevel].text);
             string problem = null;
-            if (snapshot == null || !GameSession.TryRestore(level, snapshot, out session, out problem))
-                session = new GameSession(level);
+            if (snapshot == null || !GameSession.TryRestore(level, snapshot, out _session, out problem))
+            {
+                _session = new GameSession(level);
+            }
             if (problem != null)
+            {
                 Debug.LogWarning("The saved attempt was dropped: " + problem);
-            unspentMs = 0f;
+            }
+            _unspentMs = 0f;
 
             pausePopup.Close();
             winPopup.Close();
             losePopup.Close();
-            board.Show(session);
+            board.Show(_session);
             boardCamera.Fit(board.CardSize);
-            hud.Show(session, labLevel != null ? "Lab" : "Level " + (save.CurrentLevel + 1), DifficultyAnalyzer.Analyze(level).Label);
+            hud.Show(_session, _labLevel != null ? "Lab" : "Level " + (_save.CurrentLevel + 1), DifficultyAnalyzer.Analyze(level).Label);
             Save();
         }
 
-        void Update()
+        private void Update()
         {
             if (!IsPlaying)
+            {
                 return;
-
-            unspentMs += Time.deltaTime * 1000f;
-            int wholeMs = (int)unspentMs;
-            unspentMs -= wholeMs;
-            session.Tick(wholeMs);
-            if (session.Status == SessionStatus.OutOfTime)
+            }
+            _unspentMs += Time.deltaTime * 1000f;
+            int wholeMs = (int)_unspentMs;
+            _unspentMs -= wholeMs;
+            _session.Tick(wholeMs);
+            if (_session.Status == SessionStatus.OutOfTime)
             {
                 Save();
                 StartCoroutine(ShowLose(outOfTimeArt, "Time's Up!", 0f));
@@ -114,25 +121,30 @@ namespace ArrowEscape.Game
         }
 
         // After the coroutines, so the board takes input from the very frame the start animation ends.
-        void LateUpdate() => input.Accepting = IsPlaying;
+        private void LateUpdate() => input.Accepting = IsPlaying;
 
-        void OnTap(Vector2 screenPoint)
+        private void OnTap(Vector2 screenPoint)
         {
             if (!IsPlaying)
+            {
                 return;
+            }
             float radius = Mathf.Max(0.5f, ScreenDensity.ToPixels(FingerRadiusDp) / boardCamera.PixelsPerUnit);
             int arrowId = board.PickArrow(boardCamera.ToWorld(screenPoint), radius);
             if (arrowId == GameSession.NoArrow)
+            {
                 return;
-
-            TapResult result = session.Tap(arrowId);
+            }
+            TapResult result = _session.Tap(arrowId);
             switch (result.Outcome)
             {
                 case TapOutcome.Released:
                     board.Release(arrowId, boardCamera.VisibleWorld);
                     sfx.Play(Sound.Release);
-                    if (session.Status == SessionStatus.Won)
+                    if (_session.Status == SessionStatus.Won)
+                    {
                         Win();
+                    }
                     break;
                 case TapOutcome.Blocked:
                     board.Bounce(arrowId, result.Blocker);
@@ -140,8 +152,10 @@ namespace ArrowEscape.Game
                     hud.BreakHeart();
                     sfx.Play(Sound.Blocked);
                     Haptics.Tick();
-                    if (session.Status == SessionStatus.OutOfHearts)
+                    if (_session.Status == SessionStatus.OutOfHearts)
+                    {
                         StartCoroutine(ShowLose(outOfHeartsArt, "Out of Hearts!", OutOfHeartsDelay));
+                    }
                     break;
                 default:
                     return;
@@ -149,60 +163,68 @@ namespace ArrowEscape.Game
             Save();
         }
 
-        void OnHint()
+        private void OnHint()
         {
             if (!IsPlaying)
+            {
                 return;
-            HintResult hint = session.RequestHint();
+            }
+            HintResult hint = _session.RequestHint();
             if (hint.Outcome == HintOutcome.Unavailable)
+            {
                 return;
+            }
             boardCamera.Reveal(board.BoundsOf(hint.ArrowId));
             sfx.Play(Sound.Hint);
             Save();
         }
 
-        void OnFreeze()
+        private void OnFreeze()
         {
-            if (!IsPlaying || !session.TryFreeze())
+            if (!IsPlaying || !_session.TryFreeze())
+            {
                 return;
+            }
             sfx.Play(Sound.Freeze);
             Save();
         }
 
-        void OnPause()
+        private void OnPause()
         {
-            if (session.Status != SessionStatus.Playing)
+            if (_session.Status != SessionStatus.Playing)
+            {
                 return;
-            session.Pause();
+            }
+            _session.Pause();
             sfx.Play(Sound.Tap);
             pausePopup.Open();
         }
 
-        void OnResume()
+        private void OnResume()
         {
             sfx.Play(Sound.Tap);
             pausePopup.Close();
-            session.Resume();
+            _session.Resume();
         }
 
-        void OnStartLevel()
+        private void OnStartLevel()
         {
             sfx.Play(Sound.Tap);
             StartLevel(null);
         }
 
-        void Win()
+        private void Win()
         {
-            bool isLast = save.CurrentLevel == campaign.Length - 1;
-            if (labLevel == null)
+            bool isLast = _save.CurrentLevel == _campaign.Length - 1;
+            if (_labLevel == null)
             {
-                save.CurrentLevel = isLast ? 0 : save.CurrentLevel + 1;
-                save.HighestUnlocked = Mathf.Max(save.HighestUnlocked, save.CurrentLevel);
+                _save.CurrentLevel = isLast ? 0 : _save.CurrentLevel + 1;
+                _save.HighestUnlocked = Mathf.Max(_save.HighestUnlocked, _save.CurrentLevel);
             }
             StartCoroutine(ShowWin(isLast));
         }
 
-        IEnumerator ShowWin(bool campaignComplete)
+        private IEnumerator ShowWin(bool campaignComplete)
         {
             boardCamera.GlideToFit();
             yield return new WaitForSeconds(WinDelay);
@@ -210,44 +232,54 @@ namespace ArrowEscape.Game
             sfx.Play(Sound.Win);
             yield return new WaitForSeconds(CelebrationSeconds);
             if (campaignComplete)
+            {
                 winPopup.Open(winArt, "Campaign Complete!", "You cleared every level.", "Play Again");
+            }
             else
-                winPopup.Open(winArt, "Level Complete!", "Time left  " + FormatTime(session.TimeLeftMs), "Next Level");
+            {
+                winPopup.Open(winArt, "Level Complete!", "Time left  " + FormatTime(_session.TimeLeftMs), "Next Level");
+            }
         }
 
-        IEnumerator ShowLose(Sprite art, string reason, float delay)
+        private IEnumerator ShowLose(Sprite art, string reason, float delay)
         {
             yield return new WaitForSeconds(delay);
-            int left = session.Board.RemainingCount;
+            int left = _session.Board.RemainingCount;
             sfx.Play(Sound.Lose);
             losePopup.Open(art, reason, left == 1 ? "Only 1 arrow was left." : left + " arrows were left.", "Retry");
         }
 
-        static string FormatTime(int ms) => ms / 60000 + ":" + (ms / 1000 % 60).ToString("00");
+        private static string FormatTime(int ms) => ms / 60000 + ":" + (ms / 1000 % 60).ToString("00");
 
         /// <summary>Writes progress and the attempt in progress. A finished attempt is not kept.</summary>
-        void Save()
+        private void Save()
         {
-            if (session == null || labLevel != null)
+            if (_session == null || _labLevel != null)
+            {
                 return;
-            save.Session = session.IsOver ? null : session.Capture();
-            SaveStore.Write(save);
+            }
+            _save.Session = _session.IsOver ? null : _session.Capture();
+            SaveStore.Write(_save);
         }
 
-        void OnApplicationFocus(bool focused)
+        private void OnApplicationFocus(bool focused)
         {
             if (!focused)
+            {
                 Save();
+            }
         }
 
-        void OnApplicationPause(bool paused)
+        private void OnApplicationPause(bool paused)
         {
-            if (!paused || session == null)
+            if (!paused || _session == null)
+            {
                 return;
+            }
             Save();
             OnPause();
         }
 
-        void OnApplicationQuit() => Save();
+        private void OnApplicationQuit() => Save();
     }
 }

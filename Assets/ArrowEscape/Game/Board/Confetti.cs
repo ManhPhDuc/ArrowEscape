@@ -7,25 +7,25 @@ namespace ArrowEscape.Game
     /// <summary>One burst of paper. The mesh never changes: the shader moves the pieces from their launch speed and age.</summary>
     public sealed class Confetti : MonoBehaviour
     {
-        const int Pieces = 130;
-        const float Seconds = 2.6f;
-        static readonly int AgeId = Shader.PropertyToID("_Age");
+        private const int Pieces = 130;
+        private const float Seconds = 2.6f;
+        private static readonly int AgeId = Shader.PropertyToID("_Age");
 
-        [SerializeField] MeshFilter filter;
-        [SerializeField] MeshRenderer pieces;
+        [SerializeField] private MeshFilter filter;
+        [SerializeField] private MeshRenderer pieces;
 
-        Mesh mesh;
-        MaterialPropertyBlock properties;
+        private Mesh _mesh;
+        private MaterialPropertyBlock _properties;
 
-        void Awake()
+        private void Awake()
         {
-            properties = new MaterialPropertyBlock();
-            mesh = BuildMesh();
-            filter.sharedMesh = mesh;
+            _properties = new MaterialPropertyBlock();
+            _mesh = BuildMesh();
+            filter.sharedMesh = _mesh;
             pieces.enabled = false;
         }
 
-        void OnDestroy() => Destroy(mesh);
+        private void OnDestroy() => Destroy(_mesh);
 
         /// <summary>The burst is sized for a view this many world units high.</summary>
         public void Burst(Vector2 position, float viewHeight)
@@ -35,12 +35,12 @@ namespace ArrowEscape.Game
             pieces.enabled = true;
             Tween.Run(this, Seconds, t =>
             {
-                properties.SetFloat(AgeId, t * Seconds);
-                pieces.SetPropertyBlock(properties);
+                _properties.SetFloat(AgeId, t * Seconds);
+                pieces.SetPropertyBlock(_properties);
             }, () => pieces.enabled = false);
         }
 
-        static Mesh BuildMesh()
+        private static Mesh BuildMesh()
         {
             var corners = new List<Vector3>();
             var launches = new List<Vector4>();
@@ -61,7 +61,6 @@ namespace ArrowEscape.Game
                 }
                 triangles.AddRange(new[] { first, first + 2, first + 1, first + 1, first + 2, first + 3 });
             }
-
             var mesh = new Mesh { name = "Confetti" };
             mesh.SetVertices(corners);
             mesh.SetUVs(0, launches);

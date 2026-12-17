@@ -7,51 +7,55 @@ namespace ArrowEscape.Game
     /// <summary>Shows one session's board. The world origin is the centre of the board and one unit is one cell.</summary>
     public sealed class BoardView : MonoBehaviour
     {
-        const float CardMargin = 0.35f;
-        const float ShadowMargin = 0.8f;
-        const float AppearSeconds = 0.35f;
-        const float AppearSpread = 0.5f;
-        const float FrostPerSecond = 3f;
+        private const float CardMargin = 0.35f;
+        private const float ShadowMargin = 0.8f;
+        private const float AppearSeconds = 0.35f;
+        private const float AppearSpread = 0.5f;
+        private const float FrostPerSecond = 3f;
 
-        static readonly int SizeId = Shader.PropertyToID("_Size");
-        static readonly int FrostId = Shader.PropertyToID("_Frost");
-        static readonly int RippleId = Shader.PropertyToID("_Ripple");
+        private static readonly int SizeId = Shader.PropertyToID("_Size");
+        private static readonly int FrostId = Shader.PropertyToID("_Frost");
+        private static readonly int RippleId = Shader.PropertyToID("_Ripple");
 
-        [SerializeField] ArrowView arrowPrefab;
-        [SerializeField] Transform cells;
-        [SerializeField] MeshRenderer card;
-        [SerializeField] HintPath hintPath;
-        [SerializeField] SpriteRenderer impact;
-        [SerializeField] Confetti confetti;
+        [SerializeField] private ArrowView arrowPrefab;
+        [SerializeField] private Transform cells;
+        [SerializeField] private MeshRenderer card;
+        [SerializeField] private HintPath hintPath;
+        [SerializeField] private SpriteRenderer impact;
+        [SerializeField] private Confetti confetti;
 
-        readonly List<ArrowView> arrows = new List<ArrowView>();
-        MaterialPropertyBlock cardProperties;
-        GameSession session;
-        int shownHint = GameSession.NoArrow;
-        float frost;
-        float ripple;
+        private readonly List<ArrowView> _arrows = new List<ArrowView>();
+        private MaterialPropertyBlock _cardProperties;
+        private GameSession _session;
+        private int _shownHint = GameSession.NoArrow;
+        private float _frost;
+        private float _ripple;
 
         /// <summary>True while the arrows of a new level are still growing in.</summary>
         public bool IsAppearing { get; private set; }
 
         /// <summary>Size of the card in world units.</summary>
-        public Vector2 CardSize => new Vector2(session.Level.Width, session.Level.Height) + Vector2.one * (2f * CardMargin);
+        public Vector2 CardSize => new Vector2(_session.Level.Width, _session.Level.Height) + Vector2.one * (2f * CardMargin);
 
         public void Show(GameSession newSession)
         {
             StopAllCoroutines();
-            foreach (ArrowView arrow in arrows)
+            foreach (ArrowView arrow in _arrows)
+            {
                 if (arrow != null)
+                {
                     Destroy(arrow.gameObject);
-            arrows.Clear();
+                }
+            }
+            _arrows.Clear();
             hintPath.Hide();
             impact.enabled = false;
-            shownHint = GameSession.NoArrow;
-            session = newSession;
-            frost = 0f;
-            ripple = -1f;
+            _shownHint = GameSession.NoArrow;
+            _session = newSession;
+            _frost = 0f;
+            _ripple = -1f;
 
-            Level level = session.Level;
+            Level level = _session.Level;
             cells.localPosition = new Vector3((1 - level.Width) / 2f, (1 - level.Height) / 2f);
             DrawCard();
             Vector3 cardScale = CardSize + Vector2.one * (2f * ShadowMargin);
@@ -60,14 +64,14 @@ namespace ArrowEscape.Game
             foreach (Arrow arrow in level.Arrows)
             {
                 ArrowView view = null;
-                if (session.Board.IsPresent(arrow.Id))
+                if (_session.Board.IsPresent(arrow.Id))
                 {
                     view = Instantiate(arrowPrefab, cells);
                     view.Init(arrow);
                     float along = (arrow.Head.X + arrow.Head.Y) / (float)(level.Width + level.Height);
                     view.Appear(along * AppearSpread, AppearSeconds);
                 }
-                arrows.Add(view);
+                _arrows.Add(view);
             }
             IsAppearing = true;
             Tween.Run(this, AppearSpread + AppearSeconds, _ => { }, () => IsAppearing = false);
@@ -78,13 +82,17 @@ namespace ArrowEscape.Game
         {
             Vector2 point = cells.InverseTransformPoint(world);
             int closest = GameSession.NoArrow;
-            foreach (Arrow arrow in session.Level.Arrows)
+            foreach (Arrow arrow in _session.Level.Arrows)
             {
-                if (!session.Board.IsPresent(arrow.Id))
+                if (!_session.Board.IsPresent(arrow.Id))
+                {
                     continue;
+                }
                 float distance = DistanceTo(arrow, point);
                 if (distance > radius)
+                {
                     continue;
+                }
                 radius = distance;
                 closest = arrow.Id;
             }
@@ -96,7 +104,7 @@ namespace ArrowEscape.Game
         {
             Vector2 min = Vector2.positiveInfinity;
             Vector2 max = Vector2.negativeInfinity;
-            foreach (Cell cell in session.Level.Arrows[arrowId].Cells)
+            foreach (Cell cell in _session.Level.Arrows[arrowId].Cells)
             {
                 min = Vector2.Min(min, WorldOf(cell));
                 max = Vector2.Max(max, WorldOf(cell));
@@ -107,15 +115,15 @@ namespace ArrowEscape.Game
         /// <summary>Slides a released arrow out of the visible world rectangle.</summary>
         public void Release(int arrowId, Rect visible)
         {
-            Arrow arrow = session.Level.Arrows[arrowId];
-            arrows[arrowId].Leave(DistanceToEdge(WorldOf(arrow.Head), arrow.Exit, visible) + 1f);
+            Arrow arrow = _session.Level.Arrows[arrowId];
+            _arrows[arrowId].Leave(DistanceToEdge(WorldOf(arrow.Head), arrow.Exit, visible) + 1f);
         }
 
         public void Bounce(int arrowId, Blocker blocker)
         {
             // Stops where the tip meets the side of the blocking body.
             float reach = blocker.FreeCells + 1f - ArrowMesh.HeadTip - ArrowMesh.HalfWidth;
-            arrows[arrowId].Bounce(reach, () => FlashAt(blocker.Cell));
+            _arrows[arrowId].Bounce(reach, () => FlashAt(blocker.Cell));
         }
 
         public void Celebrate(float viewHeight)
@@ -124,44 +132,48 @@ namespace ArrowEscape.Game
             float reach = CardSize.magnitude / 2f + 3f;
             Tween.Run(this, 0.9f, t =>
             {
-                ripple = t < 1f ? reach * t : -1f;
+                _ripple = t < 1f ? reach * t : -1f;
                 DrawCard();
             });
         }
 
-        void Update()
+        private void Update()
         {
-            if (session == null)
-                return;
-
-            int hint = IsAppearing ? GameSession.NoArrow : session.HintedArrow;
-            if (hint != shownHint)
-                ShowHint(hint);
-
-            float target = session.IsFrozen && !session.IsOver ? 1f : 0f;
-            if (frost != target)
+            if (_session == null)
             {
-                frost = Mathf.MoveTowards(frost, target, FrostPerSecond * Time.deltaTime);
+                return;
+            }
+            int hint = IsAppearing ? GameSession.NoArrow : _session.HintedArrow;
+            if (hint != _shownHint)
+            {
+                ShowHint(hint);
+            }
+            float target = _session.IsFrozen && !_session.IsOver ? 1f : 0f;
+            if (_frost != target)
+            {
+                _frost = Mathf.MoveTowards(_frost, target, FrostPerSecond * Time.deltaTime);
                 DrawCard();
             }
         }
 
-        void ShowHint(int arrowId)
+        private void ShowHint(int arrowId)
         {
-            if (shownHint != GameSession.NoArrow && session.Board.IsPresent(shownHint))
-                arrows[shownHint].SetHinted(false);
-            shownHint = arrowId;
+            if (_shownHint != GameSession.NoArrow && _session.Board.IsPresent(_shownHint))
+            {
+                _arrows[_shownHint].SetHinted(false);
+            }
+            _shownHint = arrowId;
             if (arrowId == GameSession.NoArrow)
             {
                 hintPath.Hide();
                 return;
             }
-            arrows[arrowId].SetHinted(true);
-            Arrow arrow = session.Level.Arrows[arrowId];
+            _arrows[arrowId].SetHinted(true);
+            Arrow arrow = _session.Level.Arrows[arrowId];
             hintPath.Show(arrow, DistanceToEdge(WorldOf(arrow.Head), arrow.Exit, new Rect(-CardSize / 2f, CardSize)) + 0.9f);
         }
 
-        void FlashAt(Cell cell)
+        private void FlashAt(Cell cell)
         {
             impact.transform.position = WorldOf(cell);
             impact.enabled = true;
@@ -172,19 +184,19 @@ namespace ArrowEscape.Game
             }, () => impact.enabled = false);
         }
 
-        void DrawCard()
+        private void DrawCard()
         {
-            cardProperties ??= new MaterialPropertyBlock();
+            _cardProperties ??= new MaterialPropertyBlock();
             Vector2 half = CardSize / 2f;
-            cardProperties.SetVector(SizeId, new Vector4(session.Level.Width, session.Level.Height, half.x, half.y));
-            cardProperties.SetFloat(FrostId, frost);
-            cardProperties.SetFloat(RippleId, ripple);
-            card.SetPropertyBlock(cardProperties);
+            _cardProperties.SetVector(SizeId, new Vector4(_session.Level.Width, _session.Level.Height, half.x, half.y));
+            _cardProperties.SetFloat(FrostId, _frost);
+            _cardProperties.SetFloat(RippleId, _ripple);
+            card.SetPropertyBlock(_cardProperties);
         }
 
-        Vector2 WorldOf(Cell cell) => cells.TransformPoint(new Vector3(cell.X, cell.Y));
+        private Vector2 WorldOf(Cell cell) => cells.TransformPoint(new Vector3(cell.X, cell.Y));
 
-        static float DistanceToEdge(Vector2 from, Direction direction, Rect area)
+        private static float DistanceToEdge(Vector2 from, Direction direction, Rect area)
         {
             switch (direction)
             {
@@ -195,7 +207,7 @@ namespace ArrowEscape.Game
             }
         }
 
-        static float DistanceTo(Arrow arrow, Vector2 point)
+        private static float DistanceTo(Arrow arrow, Vector2 point)
         {
             float best = float.MaxValue;
             for (int i = 1; i < arrow.Length; i++)

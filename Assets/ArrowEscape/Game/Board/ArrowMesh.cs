@@ -14,19 +14,19 @@ namespace ArrowEscape.Game
         public const float HalfWidth = 0.18f;
 
         // These match the shape in Arrow.shader. Padding leaves room for the blended edge.
-        const float HeadBack = 0.17f;
-        const float HeadHalfWidth = 0.40f;
-        const float Padding = 0.06f;
+        private const float HeadBack = 0.17f;
+        private const float HeadHalfWidth = 0.40f;
+        private const float Padding = 0.06f;
 
-        const float LipHeight = 0.075f;
-        const float LipShade = 0.68f;
-        const float OutlineWidth = 0.13f;
-        static readonly Color32 OutlineColor = new Color32(0x1B, 0x2A, 0x4E, 0xFF);
+        private const float LipHeight = 0.075f;
+        private const float LipShade = 0.68f;
+        private const float OutlineWidth = 0.13f;
+        private static readonly Color32 OutlineColor = new Color32(0x1B, 0x2A, 0x4E, 0xFF);
 
-        static readonly List<Vector3> Vertices = new List<Vector3>();
-        static readonly List<Vector4> Shape = new List<Vector4>();
-        static readonly List<Color32> Colors = new List<Color32>();
-        static readonly List<int> Triangles = new List<int>();
+        private static readonly List<Vector3> Vertices = new List<Vector3>();
+        private static readonly List<Vector4> Shape = new List<Vector4>();
+        private static readonly List<Color32> Colors = new List<Color32>();
+        private static readonly List<int> Triangles = new List<int>();
 
         /// <summary>Draws the part of the path between two distances, with the head at the far one.</summary>
         public static void Build(Mesh mesh, ArrowPath path, float tail, float head, Color color, bool outlined)
@@ -39,7 +39,9 @@ namespace ArrowEscape.Game
             Color shade = color * LipShade;
             shade.a = color.a;
             if (outlined)
+            {
                 AddLayer(path, tail, head, Vector3.down * (LipHeight / 2f), OutlineColor, OutlineWidth);
+            }
             AddLayer(path, tail, head, Vector3.down * LipHeight, shade, 0f);
             AddLayer(path, tail, head, Vector3.zero, color, 0f);
 
@@ -50,7 +52,7 @@ namespace ArrowEscape.Game
             mesh.SetTriangles(Triangles, 0);
         }
 
-        static void AddLayer(ArrowPath path, float tail, float head, Vector3 offset, Color32 color, float grow)
+        private static void AddLayer(ArrowPath path, float tail, float head, Vector3 offset, Color32 color, float grow)
         {
             PathPoint start = path.At(tail);
             AddRib(start, HalfWidth + Padding + grow, offset, color, grow);
@@ -60,7 +62,9 @@ namespace ArrowEscape.Game
             {
                 PathPoint point = path.Points[i];
                 if (point.Distance <= tail || point.Distance >= head)
+                {
                     continue;
+                }
                 AddRib(point, 0f, offset, color, grow);
                 JoinLastRibs();
             }
@@ -70,7 +74,7 @@ namespace ArrowEscape.Game
             AddHead(end, offset, color, grow);
         }
 
-        static void AddRib(PathPoint point, float behind, Vector3 offset, Color32 color, float grow)
+        private static void AddRib(PathPoint point, float behind, Vector3 offset, Color32 color, float grow)
         {
             float half = HalfWidth + Padding + grow;
             Vector2 side = new Vector2(-point.Forward.y, point.Forward.x);
@@ -79,7 +83,7 @@ namespace ArrowEscape.Game
             AddVertex(centre + side * half, offset, new Vector4(half, -behind, 0f, grow), color);
         }
 
-        static void AddHead(PathPoint point, Vector3 offset, Color32 color, float grow)
+        private static void AddHead(PathPoint point, Vector3 offset, Color32 color, float grow)
         {
             float half = HeadHalfWidth + Padding + grow;
             float behind = HeadBack + Padding + grow;
@@ -94,14 +98,14 @@ namespace ArrowEscape.Game
             JoinLastRibs();
         }
 
-        static void AddVertex(Vector2 position, Vector3 offset, Vector4 shape, Color32 color)
+        private static void AddVertex(Vector2 position, Vector3 offset, Vector4 shape, Color32 color)
         {
             Vertices.Add((Vector3)position + offset);
             Shape.Add(shape);
             Colors.Add(color);
         }
 
-        static void JoinLastRibs()
+        private static void JoinLastRibs()
         {
             int i = Vertices.Count - 4;
             Triangles.Add(i);

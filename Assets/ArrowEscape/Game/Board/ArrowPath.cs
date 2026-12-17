@@ -25,13 +25,13 @@ namespace ArrowEscape.Game
     /// </summary>
     public sealed class ArrowPath
     {
-        const float CornerRadius = 0.3f;
-        const int CornerSteps = 10;
+        private const float CornerRadius = 0.3f;
+        private const int CornerSteps = 10;
 
-        readonly List<PathPoint> points = new List<PathPoint>();
+        private readonly List<PathPoint> _points = new List<PathPoint>();
 
-        public IReadOnlyList<PathPoint> Points => points;
-        public float Length => points[points.Count - 1].Distance;
+        public IReadOnlyList<PathPoint> Points => _points;
+        public float Length => _points[_points.Count - 1].Distance;
 
         public ArrowPath(Arrow arrow)
         {
@@ -41,14 +41,15 @@ namespace ArrowEscape.Game
                 Cell cell = arrow.Cells[last - fromTail];
                 return new Vector2(cell.X, cell.Y);
             }
-
             Vector2 forward = CellAt(1) - CellAt(0);
-            points.Add(new PathPoint(CellAt(0), forward, 0f));
+            _points.Add(new PathPoint(CellAt(0), forward, 0f));
             for (int i = 1; i < last; i++)
             {
                 Vector2 next = CellAt(i + 1) - CellAt(i);
                 if (next != forward)
+                {
                     AddCorner(CellAt(i), forward, next);
+                }
                 forward = next;
             }
             AddStraight(CellAt(last), forward);
@@ -56,25 +57,28 @@ namespace ArrowEscape.Game
 
         public PathPoint At(float distance)
         {
-            int i = points.Count - 1;
-            while (i > 0 && points[i].Distance > distance)
+            int i = _points.Count - 1;
+            while (i > 0 && _points[i].Distance > distance)
+            {
                 i--;
-            PathPoint a = points[i];
-            if (i == points.Count - 1 || a.Distance >= distance)
+            }
+            PathPoint a = _points[i];
+            if (i == _points.Count - 1 || a.Distance >= distance)
+            {
                 return new PathPoint(a.Position + a.Forward * (distance - a.Distance), a.Forward, distance);
-
-            PathPoint b = points[i + 1];
+            }
+            PathPoint b = _points[i + 1];
             float t = (distance - a.Distance) / (b.Distance - a.Distance);
             return new PathPoint(Vector2.Lerp(a.Position, b.Position, t), Vector2.Lerp(a.Forward, b.Forward, t).normalized, distance);
         }
 
-        void AddStraight(Vector2 to, Vector2 forward)
+        private void AddStraight(Vector2 to, Vector2 forward)
         {
-            PathPoint from = points[points.Count - 1];
-            points.Add(new PathPoint(to, forward, from.Distance + Vector2.Distance(from.Position, to)));
+            PathPoint from = _points[_points.Count - 1];
+            _points.Add(new PathPoint(to, forward, from.Distance + Vector2.Distance(from.Position, to)));
         }
 
-        void AddCorner(Vector2 corner, Vector2 from, Vector2 to)
+        private void AddCorner(Vector2 corner, Vector2 from, Vector2 to)
         {
             AddStraight(corner - from * CornerRadius, from);
             float start = Length;
@@ -84,7 +88,7 @@ namespace ArrowEscape.Game
                 float angle = Mathf.PI / 2f * i / CornerSteps;
                 float sin = Mathf.Sin(angle);
                 float cos = Mathf.Cos(angle);
-                points.Add(new PathPoint(
+                _points.Add(new PathPoint(
                     centre + (from * sin - to * cos) * CornerRadius,
                     from * cos + to * sin,
                     start + angle * CornerRadius));

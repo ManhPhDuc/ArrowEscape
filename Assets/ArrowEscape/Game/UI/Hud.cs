@@ -8,37 +8,37 @@ namespace ArrowEscape.Game
     /// <summary>Shows the session on the top and bottom bars. It reads the session every frame and keeps no rules of its own.</summary>
     public sealed class Hud : MonoBehaviour
     {
-        const int LowTimeMs = 10000;
+        private const int LowTimeMs = 10000;
 
         [Header("Top bar")]
-        [SerializeField] TMP_Text levelTitle;
-        [SerializeField] Image difficultyChip;
-        [SerializeField] TMP_Text difficultyText;
-        [SerializeField] HeartIcon[] hearts;
-        [SerializeField] PressButton pauseButton;
+        [SerializeField] private TMP_Text levelTitle;
+        [SerializeField] private Image difficultyChip;
+        [SerializeField] private TMP_Text difficultyText;
+        [SerializeField] private HeartIcon[] hearts;
+        [SerializeField] private PressButton pauseButton;
 
         [Header("Clock")]
-        [SerializeField] RectTransform clock;
-        [SerializeField] Image clockPill;
-        [SerializeField] Image clockIcon;
-        [SerializeField] TMP_Text clockText;
-        [SerializeField] GameObject freezeBadge;
-        [SerializeField] TMP_Text freezeText;
-        [SerializeField] Sprite clockSprite;
-        [SerializeField] Sprite snowflakeSprite;
-        [SerializeField] Color pillColor;
-        [SerializeField] Color timeColor;
-        [SerializeField] Color frozenPillColor;
-        [SerializeField] Color frozenTimeColor;
+        [SerializeField] private RectTransform clock;
+        [SerializeField] private Image clockPill;
+        [SerializeField] private Image clockIcon;
+        [SerializeField] private TMP_Text clockText;
+        [SerializeField] private GameObject freezeBadge;
+        [SerializeField] private TMP_Text freezeText;
+        [SerializeField] private Sprite clockSprite;
+        [SerializeField] private Sprite snowflakeSprite;
+        [SerializeField] private Color pillColor;
+        [SerializeField] private Color timeColor;
+        [SerializeField] private Color frozenPillColor;
+        [SerializeField] private Color frozenTimeColor;
 
         [Header("Bottom bar")]
-        [SerializeField] HelperButton hint;
-        [SerializeField] HelperButton freeze;
+        [SerializeField] private HelperButton hint;
+        [SerializeField] private HelperButton freeze;
 
-        GameSession session;
-        int shownSeconds;
-        int shownFreezeSeconds;
-        bool shownFrozen;
+        private GameSession _session;
+        private int _shownSeconds;
+        private int _shownFreezeSeconds;
+        private bool _shownFrozen;
 
         public PressButton PauseButton => pauseButton;
         public PressButton HintButton => hint.Button;
@@ -46,65 +46,69 @@ namespace ArrowEscape.Game
 
         public void Show(GameSession newSession, string title, DifficultyLabel label)
         {
-            session = newSession;
+            _session = newSession;
             levelTitle.text = title;
             difficultyText.text = label == DifficultyLabel.SuperHard ? "Super Hard" : label.ToString();
             difficultyChip.color = Palette.For(label);
             for (int i = 0; i < hearts.Length; i++)
-                hearts[i].Set(i < session.Hearts);
-            shownSeconds = -1;
-            shownFreezeSeconds = -1;
-            ShowFrozen(session.IsFrozen);
+            {
+                hearts[i].Set(i < _session.Hearts);
+            }
+            _shownSeconds = -1;
+            _shownFreezeSeconds = -1;
+            ShowFrozen(_session.IsFrozen);
             Refresh();
         }
 
         /// <summary>Breaks the heart that the session has just taken away.</summary>
-        public void BreakHeart() => hearts[session.Hearts].Break();
+        public void BreakHeart() => hearts[_session.Hearts].Break();
 
         // Runs after GameFlow has moved the session on, so the bars never lag a frame behind.
-        void LateUpdate()
+        private void LateUpdate()
         {
-            if (session != null)
+            if (_session != null)
+            {
                 Refresh();
+            }
         }
 
-        void Refresh()
+        private void Refresh()
         {
-            int seconds = CeilToSeconds(session.TimeLeftMs);
-            if (seconds != shownSeconds)
+            int seconds = CeilToSeconds(_session.TimeLeftMs);
+            if (seconds != _shownSeconds)
             {
-                shownSeconds = seconds;
+                _shownSeconds = seconds;
                 clockText.SetText("{0}:{1:00}", seconds / 60, seconds % 60);
             }
-
-            bool frozen = session.IsFrozen && !session.IsOver;
-            if (frozen != shownFrozen)
-                ShowFrozen(frozen);
-            int freezeSeconds = CeilToSeconds(session.FreezeLeftMs);
-            if (freezeSeconds != shownFreezeSeconds)
+            bool frozen = _session.IsFrozen && !_session.IsOver;
+            if (frozen != _shownFrozen)
             {
-                shownFreezeSeconds = freezeSeconds;
+                ShowFrozen(frozen);
+            }
+            int freezeSeconds = CeilToSeconds(_session.FreezeLeftMs);
+            if (freezeSeconds != _shownFreezeSeconds)
+            {
+                _shownFreezeSeconds = freezeSeconds;
                 freezeText.SetText("{0}s", freezeSeconds);
             }
-
-            bool low = !frozen && !session.IsOver && session.TimeLeftMs < LowTimeMs;
-            float beat = low ? Mathf.Pow(Mathf.Sin(session.TimeLeftMs / 1000f * Mathf.PI), 4f) : 0f;
+            bool low = !frozen && !_session.IsOver && _session.TimeLeftMs < LowTimeMs;
+            float beat = low ? Mathf.Pow(Mathf.Sin(_session.TimeLeftMs / 1000f * Mathf.PI), 4f) : 0f;
             clock.localScale = Vector3.one * (1f + 0.06f * beat);
             clockPill.color = frozen ? frozenPillColor : Color.Lerp(pillColor, Palette.Alert, low ? 0.1f + 0.2f * beat : 0f);
             clockText.color = frozen ? frozenTimeColor : low ? Palette.Alert : timeColor;
 
-            bool hintActive = session.HintedArrow != GameSession.NoArrow;
-            hint.Show(session.HintsLeft, session.HintsLeft > 0 || hintActive, hintActive);
-            freeze.Show(session.FreezesLeft, session.FreezesLeft > 0 && !frozen, frozen);
+            bool hintActive = _session.HintedArrow != GameSession.NoArrow;
+            hint.Show(_session.HintsLeft, _session.HintsLeft > 0 || hintActive, hintActive);
+            freeze.Show(_session.FreezesLeft, _session.FreezesLeft > 0 && !frozen, frozen);
         }
 
-        void ShowFrozen(bool frozen)
+        private void ShowFrozen(bool frozen)
         {
-            shownFrozen = frozen;
+            _shownFrozen = frozen;
             freezeBadge.SetActive(frozen);
             clockIcon.sprite = frozen ? snowflakeSprite : clockSprite;
         }
 
-        static int CeilToSeconds(int ms) => (ms + 999) / 1000;
+        private static int CeilToSeconds(int ms) => (ms + 999) / 1000;
     }
 }

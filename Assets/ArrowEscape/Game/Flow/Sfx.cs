@@ -18,12 +18,12 @@ namespace ArrowEscape.Game
     [RequireComponent(typeof(AudioSource))]
     public sealed class Sfx : MonoBehaviour
     {
-        const int SampleRate = 44100;
-        const string MutedKey = "Muted";
+        private const int SampleRate = 44100;
+        private const string MutedKey = "Muted";
 
-        [SerializeField] AudioSource source;
+        [SerializeField] private AudioSource source;
 
-        AudioClip[] clips;
+        private AudioClip[] _clips;
 
         public bool Muted
         {
@@ -36,10 +36,10 @@ namespace ArrowEscape.Game
             }
         }
 
-        void Awake()
+        private void Awake()
         {
             source.mute = Muted;
-            clips = new AudioClip[Enum.GetValues(typeof(Sound)).Length];
+            _clips = new AudioClip[Enum.GetValues(typeof(Sound)).Length];
             Add(Sound.Tap, 0.07f, t => Tone(t, 620f, 620f, 0.07f) * 0.5f);
             Add(Sound.Release, 0.26f, t => Tone(t, 420f, 1250f, 0.26f) * 0.45f + Hiss(t, 0.26f) * 0.10f);
             Add(Sound.Blocked, 0.24f, t => Tone(t, 190f, 85f, 0.24f) * 0.75f + Hiss(t, 0.05f) * 0.3f);
@@ -49,47 +49,55 @@ namespace ArrowEscape.Game
             Add(Sound.Lose, 0.95f, t => Notes(t, 0.17f, 0.42f, 440f, 370f, 294f) * 0.45f);
         }
 
-        void OnDestroy()
+        private void OnDestroy()
         {
-            foreach (AudioClip clip in clips)
+            foreach (AudioClip clip in _clips)
+            {
                 Destroy(clip);
+            }
         }
 
-        public void Play(Sound sound) => source.PlayOneShot(clips[(int)sound]);
+        public void Play(Sound sound) => source.PlayOneShot(_clips[(int)sound]);
 
-        void Add(Sound sound, float seconds, Func<float, float> wave)
+        private void Add(Sound sound, float seconds, Func<float, float> wave)
         {
             var samples = new float[(int)(seconds * SampleRate)];
             for (int i = 0; i < samples.Length; i++)
+            {
                 samples[i] = Mathf.Clamp(wave(i / (float)SampleRate), -1f, 1f);
+            }
             AudioClip clip = AudioClip.Create(sound.ToString(), samples.Length, 1, SampleRate, false);
             clip.SetData(samples, 0);
-            clips[(int)sound] = clip;
+            _clips[(int)sound] = clip;
         }
 
         /// <summary>A soft tone that glides between two pitches and dies away. The phase is the integral of the pitch.</summary>
-        static float Tone(float t, float from, float to, float seconds)
+        private static float Tone(float t, float from, float to, float seconds)
         {
             if (t < 0f || t >= seconds)
+            {
                 return 0f;
+            }
             float phase = 2f * Mathf.PI * (from * t + (to - from) * t * t / (2f * seconds));
             return (Mathf.Sin(phase) + 0.25f * Mathf.Sin(2f * phase)) * Envelope(t, seconds);
         }
 
         /// <summary>Notes that start one after another and ring over each other.</summary>
-        static float Notes(float t, float gap, float seconds, params float[] pitches)
+        private static float Notes(float t, float gap, float seconds, params float[] pitches)
         {
             float sum = 0f;
             for (int i = 0; i < pitches.Length; i++)
+            {
                 sum += Tone(t - i * gap, pitches[i], pitches[i], seconds);
+            }
             return sum;
         }
 
-        static float Hiss(float t, float seconds) =>
+        private static float Hiss(float t, float seconds) =>
             t < seconds ? (2f * Mathf.PerlinNoise(t * 9000f, 0.5f) - 1f) * Envelope(t, seconds) : 0f;
 
         /// <summary>A 4 ms attack, so nothing clicks, then a smooth decay to zero.</summary>
-        static float Envelope(float t, float seconds)
+        private static float Envelope(float t, float seconds)
         {
             float left = 1f - t / seconds;
             return Mathf.Min(1f, t / 0.004f) * left * left;

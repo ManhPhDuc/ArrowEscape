@@ -6,11 +6,11 @@ namespace ArrowEscape.Game
     /// <summary>One heart of the HUD. It is drawn as two filled halves over an empty heart, so it can break down the middle.</summary>
     public sealed class HeartIcon : MonoBehaviour
     {
-        const float BreakSeconds = 0.75f;
-        const float SwellShare = 0.3f;
+        private const float BreakSeconds = 0.75f;
+        private const float SwellShare = 0.3f;
 
-        [SerializeField] Image leftHalf;
-        [SerializeField] Image rightHalf;
+        [SerializeField] private Image leftHalf;
+        [SerializeField] private Image rightHalf;
 
         public void Set(bool isFull)
         {
@@ -31,13 +31,13 @@ namespace ArrowEscape.Game
         }
 
         /// <summary>Fall goes from 0, a whole heart, to 1, two halves that have tipped over, dropped and faded.</summary>
-        void MoveHalves(float scale, float fall)
+        private void MoveHalves(float scale, float fall)
         {
             MoveHalf(leftHalf, -1f, scale, fall);
             MoveHalf(rightHalf, 1f, scale, fall);
         }
 
-        static void MoveHalf(Image half, float side, float scale, float fall)
+        private static void MoveHalf(Image half, float side, float scale, float fall)
         {
             RectTransform rect = half.rectTransform;
             rect.localScale = Vector3.one * scale;

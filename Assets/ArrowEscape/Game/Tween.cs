@@ -10,7 +10,7 @@ namespace ArrowEscape.Game
         public static Coroutine Run(MonoBehaviour host, float seconds, Action<float> step, Action done = null, float delay = 0f) =>
             host.StartCoroutine(Play(seconds, step, done, delay));
 
-        static IEnumerator Play(float seconds, Action<float> step, Action done, float delay)
+        private static IEnumerator Play(float seconds, Action<float> step, Action done, float delay)
         {
             // Subtracting the overshoot keeps staggered animations in step with each other at any frame rate.
             float time = -delay;
@@ -20,7 +20,9 @@ namespace ArrowEscape.Game
                 yield return null;
                 time += Time.deltaTime;
                 if (time > 0f)
+                {
                     step(Mathf.Min(1f, time / seconds));
+                }
             }
             done?.Invoke();
         }

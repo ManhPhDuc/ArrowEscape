@@ -7,13 +7,15 @@ namespace ArrowEscape.Game
     /// <summary>A button that shrinks a little while it is held.</summary>
     public sealed class PressButton : Button
     {
-        const float HeldScale = 0.94f;
+        private const float HeldScale = 0.94f;
 
         public override void OnPointerDown(PointerEventData data)
         {
             base.OnPointerDown(data);
             if (IsInteractable())
+            {
                 transform.localScale = Vector3.one * HeldScale;
+            }
         }
 
         public override void OnPointerUp(PointerEventData data)

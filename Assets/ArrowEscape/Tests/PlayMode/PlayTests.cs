@@ -15,9 +15,9 @@ namespace ArrowEscape.Tests
     /// <summary>Plays the real scene through a virtual touchscreen, with a save file of its own.</summary>
     public sealed class PlayTests : InputTestFixture
     {
-        GameFlow flow;
+        private GameFlow _flow;
 
-        GameSession Session => flow.Session;
+        private GameSession Session => _flow.Session;
 
         public override void Setup()
         {
@@ -117,12 +117,12 @@ namespace ArrowEscape.Tests
         public IEnumerator Nothing_counts_while_the_arrows_appear()
         {
             yield return LoadScene();
-            Assert.IsFalse(flow.IsPlaying);
+            Assert.IsFalse(_flow.IsPlaying);
             int count = Session.Board.RemainingCount;
             int time = Session.TimeLeftMs;
             yield return TapButton("Hint/Button");
             yield return Tap(ScreenOf(FreeArrow()));
-            Assert.IsFalse(flow.IsPlaying, "the start animation ended before the taps did");
+            Assert.IsFalse(_flow.IsPlaying, "the start animation ended before the taps did");
             AssertUntouched(count);
             Assert.AreEqual(GameRules.Hints, Session.HintsLeft);
             Assert.AreEqual(time, Session.TimeLeftMs);
@@ -174,7 +174,9 @@ namespace ArrowEscape.Tests
         {
             yield return OpenGame();
             foreach (int arrowId in LevelSolver.Solve(Session.Board).Steps.ToArray())
+            {
                 yield return Tap(ScreenOf(arrowId));
+            }
             Assert.AreEqual(SessionStatus.Won, Session.Status);
             Assert.IsTrue(SaveJson.TryRead(File.ReadAllText(SaveStore.FilePath), out SaveData save));
             Assert.AreEqual(1, save.CurrentLevel);
@@ -205,52 +207,54 @@ namespace ArrowEscape.Tests
         }
 #endif
 
-        void AssertUntouched(int arrowCount)
+        private void AssertUntouched(int arrowCount)
         {
             Assert.AreEqual(arrowCount, Session.Board.RemainingCount);
             Assert.AreEqual(GameRules.Hearts, Session.Hearts);
         }
 
-        IEnumerator LoadScene()
+        private IEnumerator LoadScene()
         {
             SceneManager.LoadScene("Main");
             yield return null;
             yield return null;
-            flow = Object.FindFirstObjectByType<GameFlow>();
+            _flow = Object.FindFirstObjectByType<GameFlow>();
         }
 
-        IEnumerator OpenGame()
+        private IEnumerator OpenGame()
         {
             yield return LoadScene();
-            while (!flow.IsPlaying)
+            while (!_flow.IsPlaying)
+            {
                 yield return null;
+            }
         }
 
-        int FreeArrow() => Session.Level.Arrows.First(arrow => Session.Board.CanExit(arrow.Id)).Id;
+        private int FreeArrow() => Session.Level.Arrows.First(arrow => Session.Board.CanExit(arrow.Id)).Id;
 
-        int BlockedArrow() => Session.Level.Arrows.First(arrow => Session.Board.TryFindBlocker(arrow.Id, out _)).Id;
+        private int BlockedArrow() => Session.Level.Arrows.First(arrow => Session.Board.TryFindBlocker(arrow.Id, out _)).Id;
 
-        Vector2 ScreenOf(int arrowId)
+        private Vector2 ScreenOf(int arrowId)
         {
             Cell head = Session.Level.Arrows[arrowId].Head;
             return Camera.main.WorldToScreenPoint(GameObject.Find("Cells").transform.TransformPoint(head.X, head.Y, 0f));
         }
 
-        static Vector2 ScreenOf(string button)
+        private static Vector2 ScreenOf(string button)
         {
             var rect = (RectTransform)GameObject.Find(button).transform;
             return rect.TransformPoint(rect.rect.center);
         }
 
-        IEnumerator TapButton(string button) => Tap(ScreenOf(button));
+        private IEnumerator TapButton(string button) => Tap(ScreenOf(button));
 
-        IEnumerator Tap(Vector2 position)
+        private IEnumerator Tap(Vector2 position)
         {
             yield return Touch(1, TouchPhase.Began, position);
             yield return Touch(1, TouchPhase.Ended, position);
         }
 
-        IEnumerator Touch(int finger, TouchPhase phase, Vector2 position)
+        private IEnumerator Touch(int finger, TouchPhase phase, Vector2 position)
         {
             SetTouch(finger, phase, position);
             yield return null;

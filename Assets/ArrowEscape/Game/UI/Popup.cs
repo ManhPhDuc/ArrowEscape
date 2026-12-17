@@ -7,14 +7,14 @@ namespace ArrowEscape.Game
     /// <summary>A card over a dimmed screen. The dimmer takes every press, so nothing behind an open popup can be touched.</summary>
     public sealed class Popup : MonoBehaviour
     {
-        [SerializeField] CanvasGroup group;
-        [SerializeField] RectTransform card;
-        [SerializeField] Image art;
-        [SerializeField] TMP_Text title;
-        [SerializeField] TMP_Text message;
-        [SerializeField] TMP_Text primaryLabel;
-        [SerializeField] PressButton primaryButton;
-        [SerializeField] PressButton secondaryButton;
+        [SerializeField] private CanvasGroup group;
+        [SerializeField] private RectTransform card;
+        [SerializeField] private Image art;
+        [SerializeField] private TMP_Text title;
+        [SerializeField] private TMP_Text message;
+        [SerializeField] private TMP_Text primaryLabel;
+        [SerializeField] private PressButton primaryButton;
+        [SerializeField] private PressButton secondaryButton;
 
         public bool IsOpen => gameObject.activeSelf;
         public PressButton PrimaryButton => primaryButton;
