@@ -73,3 +73,39 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Kết quả:** 9 ảnh được tạo, 3 ảnh bị loại. Icon ứng dụng đầu tiên giống ký hiệu "mở cửa sổ mới", hai ảnh nền bị cắt mất chi tiết trên máy dài hoặc tablet. Nền, nút và khung cuối cùng vẽ bằng script để cắt 9 mảnh cho sạch.
 - **Kiểm chứng:** agent và luồng chính đều mở ảnh xem trên nền sáng, nền xanh đậm và ở cỡ 48 px. Lúc này chưa xem trong Unity.
 - **Giới hạn:** script tạo ảnh trong repo là bản viết gọn lại và mới chạy với phản hồi giả. Các ảnh thật do một bản nháp tương tự tạo ra. Ảnh gốc không nằm trong repo.
+
+### 01:14 đến 02:05 · Bàn chơi, HUD, popup, âm thanh, lưu ván
+
+- **Agent:** Claude Opus 5.5 xhigh, nhánh riêng `t3/arrow-escape-unity-game`.
+- **File:** `Assets/ArrowEscape/Game`, `Assets/ArrowEscape/Scenes/Main.unity`, `Assets/ArrowEscape/Tests/PlayMode`.
+- **Agent tự quyết:** màu mũi tên theo hướng thoát, hình mũi tên cắt nét bằng shader, nhận chạm qua EventSystem nên lượt chạm bắt đầu trên UI không lọt xuống bàn, tự mở Pause khi app bị đưa xuống nền.
+- **Kiểm chứng:** 11/11 test PlayMode trong Editor. Agent xem ảnh thật ở 720×1560, 1080×1920, 1290×2796 và 1536×2048. Luồng chính đọc lại toàn bộ mã của phần này.
+- **Lỗi gặp phải:** luồng chính build thử một commit giữa chừng thì scene cũ hơn script, camera và HUD báo lỗi null mỗi khung hình. Agent đã lưu lại scene khớp với mã. Một số commit trung gian có thể vẫn lệch, commit cuối thì không.
+- **Lỗi gặp phải:** góc khung popup bị bóp méo vì sai biên cắt 9 mảnh. Đã sửa. Luồng chính dời nhãn đếm ngược Freeze vì nó chạm vào chữ số đồng hồ.
+
+### 01:30 đến 02:26 · Level Lab
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **File:** `Assets/ArrowEscape/Editor`.
+- **Kiểm chứng:** mở cửa sổ thật trong Editor, sinh màn Normal và Super Hard, kéo Solution Step, chụp lại nội dung cửa sổ. Bấm Play This Level thì màn trong Play Mode có hash trùng với CLI. Thoát Play Mode thì dữ liệu tạm được xóa, nút Play bình thường lại chạy campaign.
+- **Chưa kiểm tra:** hộp thoại Export JSON và Open JSON, vì chúng cần người bấm.
+
+### 01:31 đến 02:26 · Smoke test và bản macOS
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **File:** `Assets/ArrowEscape/Tests/Smoke`, `tools/smoke.sh`.
+- **Cách chạy:** bản build riêng có một màn hình cảm ứng ảo. Lần mở thứ nhất chơi dở rồi tự kill process. Lần mở thứ hai kiểm ván dở, rồi thắng, thua, chơi lại và qua đủ 12 màn bằng thao tác chạm.
+- **Kết quả:** 34/34 bước đạt, log không có exception. Để thử hết giờ, test cho thời gian chạy nhanh 20 lần.
+- **Lỗi của chính bài test:** lần đầu test chờ vô hạn khi game báo lỗi, nên đã thêm giới hạn 300 giây và dừng ngay khi có exception. Lần sau test chạm đúng vào mép nút Restart khi định chạm bàn chơi sau popup, nên đã đổi điểm chạm.
+- **Giới hạn:** video quay từng khung hình nên không có tiếng. Chưa ai nghe thử âm thanh, mới chỉ tính mức âm lượng.
+
+### 02:25 · Dọn mã
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **Việc:** bỏ trường `HighestUnlocked` trong file lưu vì game không có màn chọn level. Test .NET giảm từ 110 xuống 109 vì một ca chỉ thử trường này.
+- **Số dòng C# không tính test:** 4.652 dòng trong file. Bỏ dòng trống, chú thích và dòng chỉ có ngoặc thì còn 2.660.
+
+### 02:27 · Thử pipeline Android
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **Kết quả:** `PlayerBuilds.Android` tạo được APK IL2CPP ARM64, 23 MB, mất khoảng 2 phút. Chưa cài và chưa chạy APK này ở đâu cả. Phần đó thuộc M3.
