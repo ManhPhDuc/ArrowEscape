@@ -1,0 +1,32 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.apk
+*.aab
+*.app
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# .NET
+/dotnet/**/bin/
+/dotnet/**/obj/
+/*.csproj
+/*.sln
+/*.slnx
+*.user
+TestResults/
+
+# Editors, OS, working files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+/.audit/
+/artifacts/

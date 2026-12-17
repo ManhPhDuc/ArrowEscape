@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.wav binary
+*.mp4 binary
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge

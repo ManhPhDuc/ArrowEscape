@@ -1,0 +1,16 @@
+# Tiến độ
+
+Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` nghĩa là đã làm xong và đã kiểm chứng theo cột bằng chứng. `Done` chỉ được đặt sau khi chủ dự án duyệt.
+
+| Mốc | Việc | Issue | Trạng thái | Bằng chứng |
+|---|---|---|---|---|
+| M1 | Core: mô hình, luật, JSON, GameSession | #1 | Todo | |
+| M1 | Solver, replay, Difficulty Analyzer | #2 | Todo | |
+| M1 | Seeded Generator và 12 màn campaign | #3 | Todo | |
+| M1 | CLI .NET và benchmark 200 màn | #4 | Todo | |
+| M2 | Bàn chơi: mesh, animation, camera, chạm | #5 | Todo | |
+| M2 | HUD, popup, hỗ trợ, âm thanh, lưu ván | #6 | Todo | |
+| M2 | Level Lab trong Editor | #7 | Todo | |
+| M2 | Build macOS, smoke test, video, ảnh | #8 | Todo | |
+| M3 | APK ARM64 và QA trên máy ảo Android | #9 | Todo | |
+| M4 | README, AI log, thử clone sạch | #10 | Todo | |
