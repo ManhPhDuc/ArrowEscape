@@ -33,3 +33,6 @@ TestResults/
 
 # Unity writes this on its own when a scene template opens
 /ProjectSettings/SceneTemplateSettings.json
+
+# Native build files Unity leaves behind after an Android build
+/.utmp/
