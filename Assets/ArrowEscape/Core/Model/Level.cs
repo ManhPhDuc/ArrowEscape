@@ -44,6 +44,7 @@ namespace ArrowEscape.Core
     public sealed class Level
     {
         public const int MaxSize = 64;
+        public const int MaxTimeLimitSeconds = 3600;
 
         public string Id { get; }
         public uint Seed { get; }
@@ -52,12 +53,32 @@ namespace ArrowEscape.Core
         public int TimeLimitSeconds { get; }
         public IReadOnlyList<Arrow> Arrows { get; }
 
-        private Level()
+        private Level(LevelDefinition definition, Arrow[] arrows)
         {
+            Id = definition.Id;
+            Seed = definition.Seed;
+            Width = definition.Width;
+            Height = definition.Height;
+            TimeLimitSeconds = definition.TimeLimitSeconds;
+            Arrows = Array.AsReadOnly(arrows);
         }
 
         /// <summary>Validates and copies the definition. Throws <see cref="LevelFormatException"/> with every problem found.</summary>
-        public static Level Create(LevelDefinition definition) => throw new NotImplementedException();
+        public static Level Create(LevelDefinition definition)
+        {
+            IReadOnlyList<string> problems = LevelValidator.Validate(definition);
+            if (problems.Count > 0)
+            {
+                throw new LevelFormatException(problems);
+            }
+            var arrows = new Arrow[definition.Arrows.Count];
+            for (int id = 0; id < arrows.Length; id++)
+            {
+                ArrowDefinition source = definition.Arrows[id];
+                arrows[id] = new Arrow(id, source.Exit, source.Cells.ToArray());
+            }
+            return new Level(definition, arrows);
+        }
 
         public bool Contains(Cell cell) => cell.X >= 0 && cell.Y >= 0 && cell.X < Width && cell.Y < Height;
     }
@@ -71,16 +92,5 @@ namespace ArrowEscape.Core
         {
             Problems = problems;
         }
-    }
-
-    public static class LevelValidator
-    {
-        /// <summary>
-        /// Returns every problem, empty when the definition is legal. Checks: size and time limit in range,
-        /// at least one arrow, two or more cells per arrow, cells inside the grid, consecutive cells adjacent,
-        /// no cell used twice (by one arrow or by two), Exit continues the last segment (head minus neck),
-        /// and no arrow standing in its own exit path.
-        /// </summary>
-        public static IReadOnlyList<string> Validate(LevelDefinition definition) => throw new NotImplementedException();
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace ArrowEscape.Core
@@ -30,12 +29,74 @@ namespace ArrowEscape.Core
         public static Solution Solve(Level level) => Solve(new Board(level));
 
         /// <summary>Solves from the board's current state without changing it. Steps list the waves in order.</summary>
-        public static Solution Solve(Board board) => throw new NotImplementedException();
+        public static Solution Solve(Board board)
+        {
+            var remaining = new Board(board);
+            var steps = new List<int>();
+            var waves = new List<IReadOnlyList<int>>();
+            while (remaining.RemainingCount > 0)
+            {
+                List<int> wave = FindFreeArrows(remaining);
+                if (wave.Count == 0)
+                {
+                    break;
+                }
+                foreach (int arrowId in wave)
+                {
+                    remaining.Release(arrowId);
+                }
+                steps.AddRange(wave);
+                waves.Add(wave);
+            }
+            return new Solution(steps, waves, FindPresentArrows(remaining));
+        }
+
+        private static List<int> FindFreeArrows(Board board)
+        {
+            List<int> arrows = FindPresentArrows(board);
+            arrows.RemoveAll(arrowId => !board.CanExit(arrowId));
+            return arrows;
+        }
+
+        private static List<int> FindPresentArrows(Board board)
+        {
+            var arrows = new List<int>();
+            for (int arrowId = 0; arrowId < board.Level.Arrows.Count; arrowId++)
+            {
+                if (board.IsPresent(arrowId))
+                {
+                    arrows.Add(arrowId);
+                }
+            }
+            return arrows;
+        }
     }
 
     public static class SolutionReplay
     {
         /// <summary>Plays the steps through a fresh <see cref="GameSession"/>. True only if every tap releases and the session is won.</summary>
-        public static bool Wins(Level level, IReadOnlyList<int> steps, out string problem) => throw new NotImplementedException();
+        public static bool Wins(Level level, IReadOnlyList<int> steps, out string problem)
+        {
+            var session = new GameSession(level);
+            for (int i = 0; i < steps.Count; i++)
+            {
+                int arrowId = steps[i];
+                if (arrowId < 0 || arrowId >= level.Arrows.Count)
+                {
+                    problem = "Step " + i + " names arrow " + arrowId + ", which does not exist.";
+                    return false;
+                }
+                TapOutcome outcome = session.Tap(arrowId).Outcome;
+                if (outcome != TapOutcome.Released)
+                {
+                    problem = "Step " + i + " taps arrow " + arrowId + ", but the result is " + outcome + ".";
+                    return false;
+                }
+            }
+            problem = session.Status == SessionStatus.Won
+                ? null
+                : session.Board.RemainingCount + " arrows are left after the last step.";
+            return problem == null;
+        }
     }
 }
