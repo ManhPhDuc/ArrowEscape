@@ -109,3 +109,14 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 
 - **Agent:** Claude Opus 5.5, luồng chính.
 - **Kết quả:** `PlayerBuilds.Android` tạo được APK IL2CPP ARM64, 23 MB, mất khoảng 2 phút. Chưa cài và chưa chạy APK này ở đâu cả. Phần đó thuộc M3.
+
+### 04:08 đến 04:40 · Review chéo Core và CLI
+
+- **Agent:** GPT-6 Astra xhigh review, chỉ đọc và chạy thử. Claude Opus 5.5 ở luồng chính kiểm lại và sửa. Chủ dự án yêu cầu lượt review này trong brief.
+- **Astra báo đã chạy:** 109/109 test, 54.850 màn sinh ra đều giải được, 5.000 thứ tự thả ngẫu nhiên không có ngõ cụt, 200.000 chuỗi JSON hỏng không gây lỗi lạ, benchmark chạy lại trùng file trong repo. Luồng chính không chạy lại các số fuzz này.
+- **Đã sửa, có test đỏ trước khi sửa:**
+  - File lưu bị sửa tay có thể vừa đang Freeze hoặc có Hint, vừa còn nguyên lượt. Nay bị từ chối.
+  - File JSON dài bất thường được đọc hết rồi mới báo lỗi. Nay file quá 1 triệu ký tự bị từ chối trước khi phân tích.
+  - CLI im lặng bỏ qua tùy chọn gõ sai. Nay báo lỗi với tùy chọn lạ, tùy chọn lặp và file thừa. Phần file thừa do luồng chính tìm thêm.
+- **Không sửa theo Astra:** file lưu không giữ thời gian nảy 0,45 giây của mũi tên bị chặn. Agent quyết định giữ nguyên, vì bàn khôi phục được vẽ ở trạng thái đứng yên. Nếu giữ thời gian nảy, game sẽ lờ một lượt chạm mà người chơi không hiểu lý do. Đã ghi rõ trong chú thích và thêm test.
+- **Kiểm chứng sau khi sửa:** `dotnet test` 122/122, EditMode 2/2, PlayMode 11/11, smoke macOS 34/34. File campaign và CSV benchmark sinh lại không đổi. Đã build lại bản macOS.

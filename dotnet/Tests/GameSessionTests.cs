@@ -162,6 +162,15 @@ namespace ArrowEscape.Tests
             Assert.That(restored.RequestHint().Outcome, Is.EqualTo(HintOutcome.Repeated));
         }
 
+        [Test]
+        public void A_restored_arrow_is_at_rest_and_can_be_tapped_at_once()
+        {
+            _session.Tap(0);
+            Assert.That(GameSession.TryRestore(Boards.Chain(), _session.Capture(), out GameSession restored, out _), Is.True);
+            Assert.That(restored.IsRecoiling(0), Is.False);
+            Assert.That(restored.Tap(0).Outcome, Is.EqualTo(TapOutcome.Blocked));
+        }
+
         private static readonly (string Name, Action<SessionSnapshot> Damage)[] BadSnapshots =
         {
             ("other level", s => s.LevelId = "other"),
@@ -173,8 +182,10 @@ namespace ArrowEscape.Tests
             ("long freeze", s => s.FreezeLeftMs = 10001),
             ("extra hints", s => s.HintsLeft = 3),
             ("extra freezes", s => s.FreezesLeft = 2),
-            ("unknown hinted arrow", s => s.HintedArrow = 3),
-            ("blocked hinted arrow", s => s.HintedArrow = 0),
+            ("freeze running but unspent", s => s.FreezeLeftMs = 5000),
+            ("hint active but unspent", s => s.HintedArrow = 2),
+            ("unknown hinted arrow", s => (s.HintedArrow, s.HintsLeft) = (3, 1)),
+            ("blocked hinted arrow", s => (s.HintedArrow, s.HintsLeft) = (0, 1)),
             ("unknown released arrow", s => s.ReleasedArrows.Add(3)),
             ("negative released arrow", s => s.ReleasedArrows.Add(-1)),
             ("released twice", s => s.ReleasedArrows.AddRange(new[] { 2, 2 })),

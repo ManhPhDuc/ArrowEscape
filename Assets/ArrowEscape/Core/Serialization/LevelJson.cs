@@ -13,6 +13,8 @@ namespace ArrowEscape.Core
     public static class LevelJson
     {
         public const int FormatVersion = 1;
+        /// <summary>Longest text the reader accepts. The fullest 64 by 64 board needs about a tenth of it.</summary>
+        public const int MaxCharacters = 1000000;
 
         private static readonly string[] ExitNames = { "up", "right", "down", "left" };
 

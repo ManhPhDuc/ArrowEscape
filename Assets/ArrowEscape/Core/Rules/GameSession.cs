@@ -199,7 +199,10 @@ namespace ArrowEscape.Core
             }
         }
 
-        /// <summary>Captures an attempt in progress. Throws if the session is over.</summary>
+        /// <summary>
+        /// Captures an attempt in progress. Throws if the session is over. Bounces are left out: a restored board is
+        /// drawn at rest, so every arrow can be tapped at once.
+        /// </summary>
         public SessionSnapshot Capture()
         {
             if (IsOver)
@@ -282,6 +285,11 @@ namespace ArrowEscape.Core
             if (!inRange)
             {
                 return "A saved value is out of range.";
+            }
+            if ((snapshot.FreezeLeftMs > 0 && snapshot.FreezesLeft == GameRules.Freezes)
+                || (snapshot.HintedArrow != NoArrow && snapshot.HintsLeft == GameRules.Hints))
+            {
+                return "A freeze or hint is active but was never spent.";
             }
             foreach (int arrowId in snapshot.ReleasedArrows)
             {

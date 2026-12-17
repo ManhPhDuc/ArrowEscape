@@ -38,14 +38,14 @@ namespace ArrowEscape.Cli
                 Console.Error.Write(Usage);
                 return 2;
             }
-            var options = new Options(args, 1);
             switch (args[0])
             {
-                case "generate": return Generate(options);
-                case "analyze": return Analyze(options);
-                case "solve": return Solve(options);
-                case "campaign": return WriteCampaign(options);
-                case "benchmark": return Benchmark.Run(options.Required("out"));
+                case "generate":
+                    return Generate(new Options(args, 0, "seed", "difficulty", "width", "height", "time", "out"));
+                case "analyze": return Analyze(new Options(args, int.MaxValue));
+                case "solve": return Solve(new Options(args, 1));
+                case "campaign": return WriteCampaign(new Options(args, 0, "out"));
+                case "benchmark": return Benchmark.Run(new Options(args, 0, "out").Required("out"));
                 case "help":
                 case "--help":
                     Console.Write(Usage);
@@ -144,27 +144,39 @@ namespace ArrowEscape.Cli
         }
     }
 
-    /// <summary>Splits "--name value" pairs from plain file arguments.</summary>
+    /// <summary>Splits "--name value" pairs from file arguments and refuses whatever the command does not use.</summary>
     internal sealed class Options
     {
         private readonly Dictionary<string, string> _values = new Dictionary<string, string>();
 
         public List<string> Files { get; } = new List<string>();
 
-        public Options(string[] args, int start)
+        public Options(string[] args, int maxFiles, params string[] names)
         {
-            for (int i = start; i < args.Length; i++)
+            for (int i = 1; i < args.Length; i++)
             {
                 if (!args[i].StartsWith("--", StringComparison.Ordinal))
                 {
+                    if (Files.Count == maxFiles)
+                    {
+                        throw new ArgumentException("Unexpected argument '" + args[i] + "'. Run with --help.");
+                    }
                     Files.Add(args[i]);
                     continue;
+                }
+                string name = args[i].Substring(2);
+                if (Array.IndexOf(names, name) < 0)
+                {
+                    throw new ArgumentException("Unknown option " + args[i] + ". Run with --help.");
                 }
                 if (i + 1 == args.Length)
                 {
                     throw new ArgumentException("Option " + args[i] + " needs a value.");
                 }
-                _values[args[i].Substring(2)] = args[++i];
+                if (!_values.TryAdd(name, args[++i]))
+                {
+                    throw new ArgumentException("Option --" + name + " is given twice.");
+                }
             }
         }
 

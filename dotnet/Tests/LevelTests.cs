@@ -118,5 +118,15 @@ namespace ArrowEscape.Tests
             byte[] bytes = Encoding.UTF8.GetBytes(LevelJson.Write(Boards.Chain()));
             Assert.That(bytes.All(b => b == '\n' || (b >= ' ' && b < 127)), Is.True);
         }
+
+        [Test]
+        public void An_oversized_file_is_refused_before_it_is_parsed()
+        {
+            string json = LevelJson.Write(Boards.Chain());
+            string atLimit = json + new string(' ', LevelJson.MaxCharacters - json.Length);
+            Assert.That(() => LevelJson.Read(atLimit), Throws.Nothing);
+            Assert.That(() => LevelJson.Read(atLimit + " "), Throws.TypeOf<LevelFormatException>());
+            Assert.That(SaveJson.TryRead(new string('[', LevelJson.MaxCharacters + 1), out _), Is.False);
+        }
     }
 }

@@ -34,6 +34,10 @@ namespace ArrowEscape.Core
             {
                 throw new JsonException("The file is empty.");
             }
+            if (text.Length > LevelJson.MaxCharacters)
+            {
+                throw new JsonException("The file is too long.");
+            }
             var reader = new JsonReader(text);
             object root = reader.ReadValue(0);
             reader.SkipSpace();

@@ -4,10 +4,10 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 
 | Mốc | Việc | Issue | Trạng thái | Bằng chứng |
 |---|---|---|---|---|
-| M1 | Core: mô hình, luật, JSON, GameSession | #1 | In review | dotnet test 109/109, 11/11 lỗi cố ý bị bắt |
-| M1 | Solver, replay, Difficulty Analyzer | #2 | In review | dotnet test 109/109, điểm kiểm tay trên bàn nhỏ |
-| M1 | Seeded Generator và 12 màn campaign | #3 | In review | 15 hash trùng giữa .NET và Unity Editor, 12 màn giải được |
-| M1 | CLI .NET và benchmark 200 màn | #4 | In review | [docs/benchmark](docs/benchmark/README.md) |
+| M1 | Core: mô hình, luật, JSON, GameSession | #1 | In review | dotnet test 122/122, 11/11 lỗi cố ý bị bắt, Astra đã review chéo |
+| M1 | Solver, replay, Difficulty Analyzer | #2 | In review | dotnet test 122/122, điểm kiểm tay trên bàn nhỏ, Astra đã review chéo |
+| M1 | Seeded Generator và 12 màn campaign | #3 | In review | 15 hash trùng giữa .NET và Unity Editor, 12 màn giải được, Astra đã review chéo |
+| M1 | CLI .NET và benchmark 200 màn | #4 | In review | [docs/benchmark](docs/benchmark/README.md), Astra đã review chéo |
 | M2 | Bàn chơi: mesh, animation, camera, chạm | #5 | In review | PlayMode 11/11, smoke macOS 34/34 |
 | M2 | HUD, popup, hỗ trợ, âm thanh, lưu ván | #6 | In review | Smoke macOS 34/34, ván dở còn nguyên sau khi kill process |
 | M2 | Level Lab trong Editor | #7 | In review | [Ảnh cửa sổ](docs/media/level-lab.png), Play This Level trùng hash với CLI |
