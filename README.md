@@ -45,7 +45,7 @@ Em chọn **Maze Out! – Tap Puzzle** của Grand Games. Arrow Escape dựng l�
 - Nhãn Normal, Hard, Super Hard chỉ dựa vào cấu trúc bàn, chưa tính thời gian của từng màn. Áp lực thời gian được đo và báo riêng.
 - Chưa có dữ liệu người chơi thật.
 - Mới thử trên một điện thoại thật (Pixel 8) và chưa đo FPS bằng Profiler, nên chưa nói được gì về hiệu năng trên máy yếu.
-- Bản web mới được thử trên Chrome máy tính (Chrome 159 chạy headless, có GPU thật). Chưa thử Safari, Firefox hay trình duyệt trên điện thoại thật; khung điện thoại chỉ được giả lập trong Chrome. Trên web không có rung, và âm thanh chỉ bật sau cú bấm đầu tiên (luật của trình duyệt).
+- Bản web đã thử trên Chrome máy tính và trên trình duyệt của Pixel 8. Chưa thử Safari, Firefox và iPhone. Trên web không có rung, và âm thanh chỉ bật sau cú bấm đầu tiên (luật của trình duyệt).
 
 ## 3. Màn 5 khó hơn màn 1 ở chỗ nào? Tăng độ khó bằng cách nào?
 
