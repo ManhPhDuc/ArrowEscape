@@ -1,126 +1,98 @@
 # Arrow Escape
 
-A portrait puzzle game for phones, made with Unity 6. Every arrow on the board leaves in the direction it points. Tap an arrow to send it off. If another arrow is in its way, it bounces back and you lose a heart. Clear the board before the clock runs out.
+Game giải đố màn hình dọc cho điện thoại, làm bằng Unity 6. Mỗi mũi tên rời bàn theo hướng nó chỉ. Chạm một mũi tên để thả nó đi. Nếu có mũi tên khác chắn đường, nó bật lại và người chơi mất một tim. Phải dọn sạch bàn trước khi hết giờ.
 
-Written from scratch. No code or assets from other projects. The third-party parts it does use are standard Unity packages and one open font, listed under [Third-party parts](#third-party-parts).
+- **Tải APK:** [ArrowEscape.apk](https://github.com/ManhPhDuc/ArrowEscape/releases/latest/download/ArrowEscape.apk) (Android 8.0 trở lên, ARM64), hoặc xem [trang Release](https://github.com/ManhPhDuc/ArrowEscape/releases/latest).
+- **Video:** [33 giây chơi thử](docs/media/gameplay.mp4), quay từ bản macOS, không có tiếng.
 
 <p>
-  <img src="docs/media/play.png" width="200" alt="A level in progress">
-  <img src="docs/media/hint-and-freeze.png" width="200" alt="Hint and freeze in use">
-  <img src="docs/media/win.png" width="200" alt="Level complete">
-  <img src="docs/media/android-pinch.png" width="600" alt="Pinch zoom on the Android emulator">
+  <img src="docs/media/play.png" width="200" alt="Đang chơi">
+  <img src="docs/media/hint-and-freeze.png" width="200" alt="Dùng Hint và Freeze">
+  <img src="docs/media/win.png" width="200" alt="Qua màn">
 </p>
 
-[Gameplay video, 33 seconds, no sound](docs/media/gameplay.mp4) (macOS player, 720x1560).
+## Nguồn tài nguyên
 
-## The game
+- **Ảnh UI** (icon, hình minh họa trong popup, biểu tượng app): tạo bằng AI qua Yonsepo, model `gpt-image-2.6`. Prompt và các bước chỉnh sửa ghi trong [docs/ART_PROMPTS.md](docs/ART_PROMPTS.md). Nút, khung và nền vẽ bằng script.
+- **Mũi tên, bàn chơi, hiệu ứng:** dựng bằng mesh và shader trong code.
+- **Âm thanh:** tổng hợp bằng code từ sóng sin và nhiễu. Không có nhạc.
+- **Font:** Poppins SemiBold và Bold, giấy phép SIL Open Font License 1.1.
+- **Thư viện:** chỉ dùng package chuẩn của Unity (Input System, uGUI kèm TextMesh Pro, Test Framework). Test .NET dùng NUnit.
 
-- 12 campaign levels, from a 5x6 board with 7 arrows to a 14x20 board with 55.
-- 3 hearts, 2 hints and 1 freeze per attempt. A hint shows a free arrow. Asking again for the same hint is free. Freeze stops the clock for 10 seconds.
-- Each level has a countdown. You lose when the hearts or the time run out.
-- An attempt in progress is saved. If the app is killed, the next launch continues it.
-- Tap, drag to pan, pinch or scroll to zoom. The Android back button opens and closes Pause. Leaving the app pauses the game.
-- Sounds are computed in code from sine waves and noise. There is no music. On Android, a blocked tap gives a short haptic tick.
+Written from scratch. No code or assets from other projects. Dự án không lấy mã hay tài nguyên của dự án nào khác. Các thành phần bên thứ ba ở trên đều được khai báo.
 
-## Open and run
+## 1. Bạn chọn game nào, và vì sao?
 
-| What | How |
-|---|---|
-| Unity project | Open the repository root with Unity **6000.3.24f1**. The scene is `Assets/ArrowEscape/Scenes/Main.unity`. |
-| Level Lab | In the Editor: **Tools > Arrow Escape > Level Lab**. |
-| macOS build | **Tools > Arrow Escape > Build macOS** writes `Builds/ArrowEscape.app`. |
-| Android build | **Tools > Arrow Escape > Build Android APK** writes `Builds/ArrowEscape.apk` (IL2CPP, ARM64). |
-| .NET tests and CLI | Need the .NET 9 SDK. `cd dotnet && dotnet test`, and `dotnet run --project dotnet/Cli -- --help`. |
-| Smoke test, macOS | `tools/smoke.sh` builds a test player and plays it by virtual touch. |
-| Smoke test, Android | Boot an emulator or plug in a device, then run `tools/smoke-android.sh`. |
-| Pinch with real fingers | With the game open on the emulator, run `tools/pinch/run.sh`. |
+Arrow Escape là game mê cung mũi tên thuần. Luật chỉ gồm chạm và bị chắn, không có cơ chế phụ. Game có 12 màn, mỗi màn có 3 tim, 2 lần gợi ý (Hint), 1 lần dừng giờ 10 giây (Freeze) và đồng hồ đếm ngược.
 
-Command-line builds use the same methods, for example:
+**Vì sao:** _(chủ dự án tự viết)_
 
-```sh
-Unity -batchmode -quit -projectPath . -buildTarget Android -executeMethod ArrowEscape.Editor.PlayerBuilds.Android
-```
+## 2. Bạn làm được gì, chưa làm được gì?
 
-### Level Lab
+**Đã làm được**
 
-<img src="docs/media/level-lab.png" width="420" alt="The Level Lab window">
+- Game chơi được trọn 12 màn trên Android và macOS. Có chạm, kéo, pinch để phóng to, lưu ván dở khi app bị tắt, nút Back mở và đóng Pause, âm thanh tổng hợp, rung khi chạm vào mũi tên bị chắn.
+- Bộ sinh màn theo seed. Màn được dựng ngược từ lời giải nên luôn giải được. Cùng một seed cho ra cùng một màn, giống từng byte trên .NET, Unity Editor, bản macOS và bản Android IL2CPP.
+- Solver, bộ đo độ khó, cửa sổ Level Lab trong Unity Editor, công cụ dòng lệnh .NET, và benchmark 200 màn.
+- Kiểm chứng: 122 test .NET và 14 test Unity. Một smoke test 34 bước chơi bằng chạm ảo trong bản build macOS và trong APK trên máy ảo Android 15. Ngoài ra đã thử APK bằng chạm thật qua adb và pinch hai ngón qua UI Automator. Chi tiết ở [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
-1. Choose a seed and a target difficulty, then press **Generate**. **Random Seed** picks a seed for you.
-2. The window draws the board, the structural score and label, the time pressure and every measurement behind them.
-3. Drag **Solution Step** to watch the solution remove the arrows one by one.
-4. **Export JSON** saves the level. **Open JSON** loads one, so a level from the CLI can be inspected too.
-5. **Play This Level** starts it in Play Mode. The campaign save is not touched, and leaving Play Mode returns to the campaign.
+**Chưa làm được, và chỗ yếu**
 
-## How it is built
+- Trọng số của điểm độ khó (35/35/20/10) và ngưỡng nhãn (45 và 60) là giả thuyết, đặt ra trước khi có dữ liệu. Chưa được hiệu chỉnh với người chơi thật.
+- Bot trong benchmark chỉ kiểm một con đường dẫn tới thua: vội nên nhìn sót vật chắn. Bot chưa thua lần nào vì hết giờ, nên chưa kiểm được việc thua do thời gian. Bot cũng không bị ảnh hưởng bởi độ gấp khúc của mũi tên, nên phần điểm gấp khúc chưa được kiểm.
+- Nhãn Normal, Hard, Super Hard chỉ dựa vào cấu trúc bàn, chưa tính thời gian của từng màn. Áp lực thời gian được đo và báo riêng.
+- Chưa có dữ liệu người chơi thật.
+- Chưa thử trên điện thoại thật. Máy ảo dùng đồ họa phần mềm nên không nói được gì về hiệu năng. Âm thanh chưa được nghe trên Android vì máy ảo chạy không có audio.
 
-```
-Assets/ArrowEscape/
-  Core/      pure C#, no UnityEngine: level model, rules, JSON, solver, difficulty, generator
-  Game/      Unity view: board mesh and shaders, camera, input, HUD, popups, sound, saving
-  Editor/    Level Lab and the player builds
-  Tests/     EditMode, PlayMode and the smoke test that ships only in test builds
-dotnet/
-  Core/      compiles the same Core source files for .NET
-  Cli/       arrow-escape command: generate, analyze, solve, campaign, benchmark
-  Tests/     NUnit tests for Core and the CLI
-```
+## 3. Màn 5 khó hơn màn 1 ở chỗ nào? Tăng độ khó bằng cách nào?
 
-**Core is shared.** `Assets/ArrowEscape/Core` has no reference to Unity. Unity compiles it as an assembly, and `dotnet/Core` compiles the same files for the CLI and the .NET tests. Everything that decides the game lives there. `GameSession` owns hearts, time, hints and freeze, and time only moves through `Tick(milliseconds)`. That keeps a session deterministic and testable without a clock. The view in `Game/` asks the session what happened and plays the result.
-
-**Solver.** Removing an arrow never blocks another one, so a greedy solver is complete. It removes every free arrow, repeats, and records each round as a wave. If some arrows are left, they block each other and the level has no solution.
-
-**Generator.** Levels are built in reverse. The generator places arrows one at a time, and the exit path of each new arrow must avoid every arrow placed before it. Playing the arrows in the opposite order then always works, so every generated level is solvable by construction. A PCG32 random generator and integer-only arithmetic make the same seed give the same level, byte for byte, on .NET, Unity Mono and IL2CPP. The tests compare 15 generated levels with stored SHA-256 hashes in .NET and in the Unity Editor. The smoke test checks one of them inside the built macOS and Android players.
-
-**Difficulty.** The analyzer gives a structural score from 0 to 100:
-
-| Part | Weight | Measure |
+| | Màn 1 | Màn 5 |
 |---|---|---|
-| Depth | 35% | Number of waves, up to 16 |
-| Tightness | 35% | 1 minus the average share of free arrows in each wave |
-| Count | 20% | Arrows, up to 60 |
-| Bend | 10% | Corners in the arrow bodies |
+| Cỡ bàn | 5×6 | 8×11 |
+| Số mũi tên | 7 | 19 |
+| Số đợt | 3 | 5 |
+| Độ chật | 27% | 41% |
+| Thời gian cho mỗi mũi tên | 6,0 giây | 4,5 giây |
+| Điểm cấu trúc, nhãn | 24, Normal | 36, Normal |
 
-Labels: Normal below 45, Hard from 45, Super Hard from 60. Time pressure is a separate number, from 0 at 6 seconds or more per arrow to 100 at 1 second. It is shown next to the label and never changes it.
+- **Số đợt** là số lượt cần để dọn bàn khi mỗi lượt thả hết các mũi tên đang thoáng. Nó bằng độ dài chuỗi chắn dài nhất. Màn 5 cần 5 đợt, màn 1 chỉ cần 3.
+- **Độ chật** là tỷ lệ trung bình các mũi tên đang bị chắn ở mỗi đợt. Ở màn 5, trung bình khoảng 4 trên 10 mũi tên đang bị chắn, so với gần 3 trên 10 ở màn 1. Người chơi có nhiều cơ hội chạm sai hơn.
+- Màn 5 có số mũi tên gần gấp ba, nhưng mỗi mũi tên lại có ít thời gian hơn.
+- Ngược lại, mũi tên ở màn 5 ít gấp khúc hơn màn 1 (48% so với 63% số chỗ có thể gấp).
 
-**Campaign.** The 12 levels come from fixed seeds in `dotnet/Cli/Campaign.cs`, written with `arrow-escape campaign`. Their labels are N N N H N H SH N H H N SH, with structural scores from 24 to 70.
+Độ khó được tăng bằng các nút chỉnh của bộ sinh màn: bàn lớn hơn, mũi tên dài hơn, đặt mũi tên từ giữa bàn ra để tạo chuỗi chắn dài, và giảm thời gian cho mỗi mũi tên từ 6 xuống 4 giây. Bộ sinh màn thử lại cho tới khi nhãn khớp với mục tiêu của ô đó, và seed của mỗi màn được chọn sao cho bàn kín và có ít mũi tên chỉ dài hai ô.
 
-## Does the score predict difficulty?
+Cả 12 màn:
 
-The [benchmark](docs/benchmark/README.md) generates 200 levels without filtering them, and a simple simulated player plays each one 400 times through the real `GameSession`. The player taps an arrow when its path looks clear and sometimes overlooks an obstacle.
+| Màn | Cỡ bàn | Mũi tên | Số đợt | Điểm | Nhãn | Giây mỗi mũi tên |
+|---|---|---|---|---|---|---|
+| 1 | 5×6 | 7 | 3 | 24 | Normal | 6,0 |
+| 2 | 6×8 | 10 | 3 | 31 | Normal | 5,5 |
+| 3 | 7×10 | 17 | 5 | 37 | Normal | 5,0 |
+| 4 | 9×12 | 21 | 7 | 49 | Hard | 5,0 |
+| 5 | 8×11 | 19 | 5 | 36 | Normal | 4,5 |
+| 6 | 10×14 | 32 | 8 | 51 | Hard | 4,5 |
+| 7 | 12×17 | 39 | 10 | 62 | Super Hard | 4,5 |
+| 8 | 8×12 | 21 | 5 | 39 | Normal | 4,0 |
+| 9 | 11×15 | 33 | 8 | 54 | Hard | 4,0 |
+| 10 | 12×16 | 40 | 9 | 58 | Hard | 4,0 |
+| 11 | 9×12 | 21 | 6 | 42 | Normal | 4,0 |
+| 12 | 14×20 | 55 | 11 | 70 | Super Hard | 4,0 |
 
-| Spearman correlation with the loss rate | |
-|---|---|
-| Structural score | +0.95 |
-| Arrow count alone | +0.91 |
-| Structural score, with arrow count held fixed | +0.83 |
+Màn 5 nhẹ hơn màn 4 là chủ ý: nó tạo nhịp nghỉ sau màn Hard đầu tiên. Màn 8 và màn 11 cũng là nhịp nghỉ. Màn 12 Super Hard là đỉnh cao nhất. Thời gian cho mỗi mũi tên thì chỉ giảm dần, không lên xuống.
 
-Arrow count alone already predicts a lot. The score adds to it, but the simulated player is not a person. This shows that the score tracks how often a player has to look past blocked arrows. It does not show that people find the same levels hard. The player never ran out of time, so the benchmark says nothing about time pressure.
+## 4. Nếu có thêm 1 tuần, bạn làm gì trước tiên?
 
-## What has been checked
+Việc đầu tiên là cho người thật chơi trên điện thoại thật.
 
-| Where | Result |
-|---|---|
-| .NET | `dotnet test`: 122 of 122 pass. 11 deliberate breaks of the rules were all caught. |
-| Unity Editor | EditMode 2 of 2, PlayMode 12 of 12. The 15 golden level hashes match .NET. |
-| macOS player | Smoke test 34 of 34: taps, drags, pinch, hint, freeze, pause, a killed attempt restored, wins and both kinds of loss, all 12 levels played by touch. |
-| Android 15 emulator, IL2CPP ARM64 | The same smoke test, 34 of 34, including the golden level hash. Real system input through adb: blocked and free taps, back button, home and return, restore after a force stop. A real two-finger pinch through UI Automator. Haptic feedback is recorded by the system. |
+1. Gửi APK cho 5 đến 10 người. Ghi lại ở mỗi màn: số lần chạm sai, thời gian, thắng hay thua, và lúc bỏ cuộc. Cùng lúc đo FPS, nghe âm thanh và thử rung trên máy thật.
+2. So số liệu đó với điểm độ khó để hiệu chỉnh trọng số và ngưỡng nhãn. Kiểm xem thời gian có làm màn khó hơn không, rồi quyết định có đưa thời gian vào nhãn hay không.
+3. Sau đó mới thêm màn mới hoặc cơ chế mới.
 
-Not checked yet:
+## Tài liệu khác
 
-- A real phone. The emulator uses software graphics, so it says nothing about performance.
-- The sounds played on a device. The emulator ran without audio.
-- The Export JSON and Open JSON file dialogs of the Level Lab, which need a person to click them.
-
-## Third-party parts
-
-| Part | License |
-|---|---|
-| Unity packages: Input System 1.20.2, uGUI 2.0 with TextMesh Pro, Test Framework 1.6 | [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license) |
-| Poppins font, SemiBold and Bold, by the Poppins Project Authors (Indian Type Foundry) | SIL Open Font License 1.1, see `Assets/ArrowEscape/Game/Fonts/OFL.txt` |
-| NUnit and the .NET test SDK, for the .NET tests only | MIT |
-
-The UI images in `Assets/ArrowEscape/Art/UI/` (icons, popup illustrations and the app icon emblem) were **generated by AI** through Yonsepo with the model `gpt-image-2.6`. Buttons, panels and backgrounds were drawn by a script in `tools/art`. Every prompt and every edit is listed in [docs/ART_PROMPTS.md](docs/ART_PROMPTS.md). The arrows, board and effects are drawn by code and shaders.
-
-## How AI was used
-
-AI agents wrote most of the code, tests, tools and documents. The owner wrote the brief, with AI help to review it, and reviewed each milestone. [docs/AI_LOG.md](docs/AI_LOG.md) records every task: which model did it, what it changed, how it was checked, what went wrong, and which decisions were the owner's. [PROGRESS.md](PROGRESS.md) tracks the milestones and their GitHub issues.
+- [docs/TECHNICAL.md](docs/TECHNICAL.md): cách mở, build và test, kiến trúc, công thức độ khó, kết quả kiểm chứng.
+- [docs/benchmark](docs/benchmark/README.md): benchmark 200 màn và giới hạn của nó.
+- [docs/AI_LOG.md](docs/AI_LOG.md): AI đã làm gì và chủ dự án đã quyết định gì.
+- [docs/ART_PROMPTS.md](docs/ART_PROMPTS.md): nguồn gốc từng ảnh UI.
+- [PROGRESS.md](PROGRESS.md): các mốc và GitHub Issue.

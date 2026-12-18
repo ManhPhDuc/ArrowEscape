@@ -1,5 +1,7 @@
 # UI art: where every image came from
 
+> **Tóm tắt tiếng Việt.** Icon, hình minh họa trong popup và biểu tượng app được tạo bằng AI qua Yonsepo, model `gpt-image-2.6`, ngày 18/12/2026. Nút, khung và nền được vẽ bằng script. Prompt không nêu tên game, thương hiệu hay họa sĩ nào, và không tải lên ảnh tham chiếu. Đã yêu cầu tạo 9 ảnh và loại 3. Phần dưới giữ nguyên tiếng Anh vì các prompt được viết bằng tiếng Anh.
+
 The icons, the popup illustrations and the app icon emblem in `Assets/ArrowEscape/Art/UI/` are **AI generated**. They were made on 18 December 2026 through Yonsepo (`https://yonsepo.tech/v1`, an OpenAI-style image API) with the model `gpt-image-2.6`. Buttons, panels and backgrounds were drawn by a script, because they have to slice and crop cleanly.
 
 No existing game, brand or artist was named in a prompt, and no reference image was uploaded.

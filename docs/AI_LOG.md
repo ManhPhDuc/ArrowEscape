@@ -4,6 +4,25 @@ Mỗi đầu việc có một mục: thời gian, agent và model, việc đư�
 
 AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn brief với AI hỗ trợ rà soát, chốt luật chơi, và duyệt kết quả.
 
+## Tóm tắt
+
+| Việc | Công cụ | AI làm gì | Bạn phải sửa gì |
+|---|---|---|---|
+| Brief và luật chơi | (chủ dự án điền) | Hỗ trợ rà soát brief | (chủ dự án điền) |
+| Core: luật chơi, JSON, lưu ván | Claude Opus 5.5 | Viết mã và test .NET. GPT-6 Astra được giao trước nhưng hết hạn mức nên không làm được | Chốt luật trong brief: 3 tim, 2 Hint, 1 Freeze 10 giây, đồng hồ đếm ngược |
+| Solver, độ khó, bộ sinh màn, 12 màn | Claude Opus 5.5 | Viết solver tham lam, điểm độ khó, bộ sinh màn dựng ngược, chọn seed cho campaign | Chốt trong brief: solver tham lam, hai điểm độ khó tách riêng, nhãn chỉ dựa vào cấu trúc, bộ sinh màn theo seed |
+| CLI và benchmark 200 màn | Claude Opus 5.5 | Viết CLI, bot chơi thử, benchmark | Chốt trong brief: benchmark 200 màn không lọc theo điểm, bot không biết điểm |
+| Ảnh UI | Claude Opus 5.5 xhigh, `gpt-image-2.6` qua Yonsepo | Viết prompt, tạo và chỉnh ảnh, vẽ nút, khung, nền bằng script | Đổi brief để cho phép ảnh UI tạo bằng AI qua Yonsepo |
+| Bàn chơi, HUD, popup, âm thanh | Claude Opus 5.5 xhigh | Mesh, shader, camera, chạm, HUD, popup, âm thanh tổng hợp | Đổi âm Release sang bản "cao và sạch", với thông số do chủ dự án chọn |
+| Level Lab | Claude Opus 5.5 | Viết cửa sổ Level Lab trong Editor | (chủ dự án điền) |
+| Smoke test, bản macOS, video | Claude Opus 5.5 | Viết smoke test 34 bước bằng chạm ảo, quay video và chụp ảnh | (chủ dự án điền) |
+| Review chéo Core và CLI | GPT-6 Astra xhigh, Claude Opus 5.5 | Astra tìm 4 điểm, Claude kiểm lại và sửa 3 | Yêu cầu dùng Astra để review chéo |
+| Android: APK, nút Back, QA trên máy ảo | Claude Opus 5.5, adb, UI Automator | Build IL2CPP, chạy smoke test trên Android, tìm và sửa lỗi Back | Quyết định nút Back mở và đóng Pause |
+| Dọn lịch sử git | Claude Opus 5.5 | Xóa 55 file tạm của Unity khỏi lịch sử | Duyệt việc xóa và force push |
+| README và tài liệu nộp bài | Claude Opus 5.5 | Viết README, `docs/TECHNICAL.md`, dịch tài liệu sang tiếng Việt | Đổi README thành 4 câu hỏi của đề, viết bằng tiếng Việt. Tự viết phần "vì sao" ở câu 1 |
+
+Nhật ký chi tiết của từng việc nằm ở bên dưới.
+
 ## Ai quyết định điều gì
 
 ### Chủ dự án quyết định (trong brief)
@@ -167,3 +186,11 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Cách làm:** `adb input` không gửi được hai ngón tay, nên luồng chính viết một lớp Java nhỏ chạy bằng `uiautomator runtest` có sẵn trên máy ảo. Lớp này biên dịch bằng `javac` và `d8` có trong SDK của Unity, dựa trên các lớp stub chỉ dùng lúc biên dịch.
 - **Lỗi gặp phải:** UI Automator v1 trên Android 15 thiếu annotation `android.test.RepetitiveTest`, nên đã đóng gói kèm một bản thay thế. Lần đầu lại gọi sai tên hàm, phải đọc danh sách hàm thật trong `uiautomator.jar` của máy ảo bằng `dexdump` rồi sửa thành `performTwoPointerGesture`.
 - **Kết quả:** trong APK phát hành, pinch ra thì bàn phóng to, pinch vào thì thu nhỏ lại. Số tim và số mũi tên không đổi. Ảnh ở `docs/media/android-pinch.png`.
+
+
+### 09:31 đến 09:45 · M4: README, tài liệu, clone sạch
+
+- **Chủ dự án quyết định:** README chỉ một trang, trả lời 4 câu hỏi của đề. Phần kỹ thuật chuyển sang `docs/`. Đầu README có link tải APK, ảnh, video và mục nguồn tài nguyên. Phần "vì sao" ở câu 1 do chủ dự án tự viết. Câu 3 dùng số đo thật của màn 1 và màn 5. Màn 5 nhẹ hơn màn 4 là chủ ý tạo nhịp nghỉ, và không sắp lại campaign. Câu 2 phải nói thẳng các chỗ yếu. Thêm bảng tóm tắt vào đầu AI_LOG. Tạo GitHub Release có APK.
+- **Chủ dự án quyết định:** README viết bằng tiếng Việt vì đề bài và người chấm dùng tiếng Việt. Giao diện game giữ tiếng Anh.
+- **Agent:** Claude Opus 5.5, luồng chính. Viết README tiếng Việt và `docs/TECHNICAL.md` tiếng Việt, dịch trang benchmark, thêm tóm tắt tiếng Việt cho `docs/ART_PROMPTS.md` (các prompt giữ tiếng Anh vì chúng được viết bằng tiếng Anh). Mọi con số trong README lấy từ lệnh `analyze` và file campaign. Luồng chính đã đối chiếu từng câu với mã và sửa 4 chỗ viết sai ở bản nháp tiếng Anh (rung, ô chỉnh cỡ bàn, Solution Step, số hash được kiểm trong bản build).
+- **Clone sạch:** clone repo từ GitHub vào một thư mục mới. Kết quả: `dotnet test` 122/122, campaign sinh lại giống hệt, không file nào chứa đường dẫn riêng của máy này. Unity mở project từ đầu, EditMode 2/2, PlayMode 12/12, không có cảnh báo biên dịch. Build macOS và APK đều thành công.

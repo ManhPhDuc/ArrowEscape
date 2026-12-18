@@ -1,32 +1,35 @@
-# Benchmark: does the structural score predict losing?
+# Benchmark: điểm cấu trúc có dự đoán được tỷ lệ thua không?
 
-This page describes how the 200-level benchmark works and what it measured. Regenerate both files with:
+Trang này mô tả cách chạy benchmark 200 màn và những gì nó đo được. Sinh lại cả hai file bằng lệnh:
 
 	dotnet run -c Release --project dotnet/Cli -- benchmark --out docs/benchmark
 
-- `benchmark.csv` has one row per level.
-- `results.txt` has the summary below in full.
+- `benchmark.csv` có một dòng cho mỗi màn.
+- `results.txt` là bản tóm tắt đầy đủ do chương trình in ra, bằng tiếng Anh.
 
-## Method
+## Cách làm
 
-1. The generator builds 200 levels from seeds 1000 to 1199. They cover 8 board sizes and 5 fill styles. No level is dropped because of its score.
-2. Every level gets 4 seconds per arrow, so the clock does not carry hidden information about difficulty.
-3. A simulated player plays each level 400 times through the real `GameSession`. It looks at an arrow, follows its exit path, and taps if the path looks clear. It overlooks an obstacle with a chance of 3% plus 1.5% for each free cell before it. After it sees an obstacle, it looks at that arrow next 60% of the time.
-4. The simulated player never reads the structural score, the label, the waves or the solution. It uses no hints and no freeze.
+1. Bộ sinh màn tạo 200 màn từ seed 1000 tới 1199, gồm 8 cỡ bàn và 5 kiểu lấp bàn. Không loại màn nào vì điểm của nó.
+2. Mỗi màn có 4 giây cho mỗi mũi tên, để đồng hồ không mang thông tin ẩn về độ khó.
+3. Một bot chơi mỗi màn 400 lần qua đúng `GameSession` của game. Bot nhìn một mũi tên, dò theo đường thoát của nó, và chạm nếu đường trông có vẻ trống. Bot nhìn sót vật chắn với xác suất 3%, cộng thêm 1,5% cho mỗi ô trống đứng trước vật chắn. Khi đã thấy vật chắn, 60% số lần bot sẽ xét mũi tên chắn đó tiếp theo.
+4. Bot không bao giờ đọc điểm cấu trúc, nhãn, các đợt hay lời giải. Bot không dùng Hint hay Freeze.
 
-## Result
+## Kết quả
 
-| Spearman correlation with the loss rate | |
+| Tương quan Spearman với tỷ lệ thua | |
 |---|---|
-| Structural score | +0.95 |
-| Arrow count alone | +0.91 |
-| Structural score, with arrow count held fixed (partial) | +0.83 |
+| Điểm cấu trúc | +0,95 |
+| Chỉ số mũi tên | +0,91 |
+| Chỉ độ sâu | +0,88 |
+| Điểm cấu trúc, khi giữ cố định số mũi tên (tương quan riêng phần) | +0,83 |
 
-Inside four groups of 50 levels with similar arrow counts, the correlation is +0.80 to +0.91.
+Chia 200 màn thành bốn nhóm 50 màn có số mũi tên gần nhau, tương quan trong từng nhóm từ +0,80 tới +0,91.
 
-## What this does and does not show
+Tỷ lệ thua: thấp nhất 0%, trung vị 9,6%, cao nhất 76,5%. Có 8 màn bot chưa thua lần nào. Tỷ lệ thua trung bình theo nhãn: Normal 4,1% (98 màn), Hard 23,1% (72 màn), Super Hard 56,2% (30 màn). Tất cả các ván thua đều do hết tim, không ván nào thua vì hết giờ.
 
-- Arrow count alone is already a strong predictor. The score adds information on top of it, which is what the partial correlation and the four groups check.
-- The simulated player is simple, so a high correlation is expected. A blocked arrow is a chance to make a mistake, and a tight board makes the player look at more blocked arrows. The benchmark shows that the score captures this exposure. It does not show that people find the same levels hard. That needs real players.
-- The simulated player never ran out of time, so this benchmark says nothing about the time pressure number.
-- The overlook chances changed once. The first values were 1% plus 0.5% per cell. With them the median loss rate was 0.8% and 54 levels were never lost, which is too close to zero to rank levels. The correlation was +0.88 (arrow count +0.87, partial +0.58) with those values. The analyzer formula and its limits were fixed before the first run and did not change.
+## Benchmark cho thấy gì và không cho thấy gì
+
+- Chỉ riêng số mũi tên đã dự đoán tốt. Điểm cấu trúc thêm thông tin ngoài số mũi tên, và tương quan riêng phần cùng bốn nhóm ở trên kiểm đúng điều đó.
+- Bot đơn giản nên tương quan cao là điều dễ đoán trước. Mỗi mũi tên bị chắn là một cơ hội chạm sai, và bàn càng chật thì bot càng phải nhìn qua nhiều mũi tên bị chắn. Benchmark cho thấy điểm cấu trúc bám đúng mức phơi ra đó. Nó không cho thấy người thật thấy những màn đó khó theo cùng thứ tự. Muốn biết điều đó cần người chơi thật.
+- Bot chỉ thua theo một con đường: vội nên nhìn sót vật chắn. Bot chưa thua lần nào vì hết giờ, nên benchmark không nói gì về áp lực thời gian. Bot cũng không bị ảnh hưởng bởi độ gấp khúc, nên phần điểm gấp khúc chưa được kiểm.
+- Xác suất nhìn sót đã đổi một lần. Giá trị đầu tiên là 1% cộng 0,5% cho mỗi ô. Với giá trị đó, tỷ lệ thua trung vị chỉ 0,8% và 54 màn chưa thua lần nào, quá sát 0 để xếp hạng các màn. Khi đó tương quan là +0,88 (số mũi tên +0,87, riêng phần +0,58). Công thức của bộ đo độ khó và các ngưỡng đã chốt trước lần chạy đầu tiên và không đổi.
