@@ -21,9 +21,9 @@ Trang này gồm cách mở, build và test dự án, cấu trúc mã, công th�
 | Build macOS | **Tools > Arrow Escape > Build macOS**, ra file `Builds/ArrowEscape.app`. |
 | Build Android | **Tools > Arrow Escape > Build Android APK**, ra file `Builds/ArrowEscape.apk` (IL2CPP, ARM64). |
 | Build Web | Cần module WebGL. **Tools > Arrow Escape > Build Web**, ra thư mục `Builds/Web`. Trang dùng template `Assets/WebGLTemplates/ArrowEscape`. File nén Gzip, có decompression fallback nên chạy được trên host tĩnh không gửi header `Content-Encoding`, ví dụ GitHub Pages. Bản đăng web nằm ở nhánh `gh-pages`. |
-| Test .NET và CLI | Cần .NET 9 SDK. Chạy `cd dotnet && dotnet test`, và `dotnet run --project dotnet/Cli -- --help`. |
+| Test .NET và CLI | Cần .NET 9 SDK. Từ thư mục gốc của repo, chạy `dotnet test dotnet/ArrowEscape.sln` và `dotnet run --project dotnet/Cli -- --help`. |
 | Smoke test trên macOS | `tools/smoke.sh` build một bản test rồi chơi bằng chạm ảo. |
-| Smoke test trên Android | Bật máy ảo hoặc cắm máy thật, rồi chạy `tools/smoke-android.sh`. |
+| Smoke test trên Android | Bật máy ảo hoặc cắm máy thật, rồi chạy `tools/smoke-android.sh`. Script gỡ app đang cài trước khi cài bản test, nên tiến độ chơi trên máy đó sẽ bị xóa. |
 | Pinch bằng hai ngón thật | Mở game trên máy ảo, rồi chạy `tools/pinch/run.sh`. |
 
 Build từ dòng lệnh dùng cùng các hàm đó, ví dụ:

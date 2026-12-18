@@ -4,7 +4,7 @@ Game giải đố màn hình dọc cho điện thoại, làm bằng Unity 6. M�
 
 - **Chơi trên web:** [manhphduc.github.io/ArrowEscape](https://manhphduc.github.io/ArrowEscape/)
 - **Tải APK:** [ArrowEscape.apk](https://github.com/ManhPhDuc/ArrowEscape/releases/latest/download/ArrowEscape.apk) (Android 8.0 trở lên, ARM64), hoặc xem [trang Release](https://github.com/ManhPhDuc/ArrowEscape/releases/latest).
-- **Video em tự chơi:** [xem trên Google Drive](https://drive.google.com/file/d/17ED5yvc8raUULAhtVBY3RVLn1ijeL_Zu/view?usp=sharing).
+- **Video em tự chơi:** [2 phút 34 giây, màn 1 đến màn 7](https://drive.google.com/file/d/17ED5yvc8raUULAhtVBY3RVLn1ijeL_Zu/view?usp=sharing), trên Google Drive.
 - **Video demo:** [33 giây](docs/media/gameplay.mp4) do script điều khiển bằng chạm ảo (màn 1 và màn 7), quay từ bản macOS, không có tiếng.
 
 <p>
@@ -64,7 +64,7 @@ Em làm 12 màn theo một đường cong độ khó có lên có xuống, khôn
 So với màn 1, hai màn đỉnh khó hơn ở bốn chỗ:
 
 - **Chuỗi chắn dài hơn.** Số đợt là số lượt cần để dọn bàn khi mỗi lượt thả hết các mũi tên đang thoáng, bằng độ dài chuỗi chắn dài nhất. Màn 1 dọn trong 3 đợt, màn 7 cần 10 và màn 12 cần 11. Người chơi phải lần ngược nhiều tầng mới biết mũi tên nào thả được.
-- **Bàn chật hơn.** Độ chật là tỷ lệ trung bình các mũi tên đang bị chắn ở mỗi đợt. Ở màn 1, chạm bừa thì khoảng 7 trên 10 lần trúng mũi tên thả được. Ở màn 7 và 12 chỉ khoảng 1 trên 3, nên dễ chạm sai và mất tim hơn nhiều.
+- **Bàn chật hơn.** Độ chật là tỷ lệ trung bình các mũi tên đang bị chắn ở mỗi đợt. Lúc mới vào, màn 1 có 3 trên 7 mũi tên thả được, màn 7 chỉ có 8 trên 39 và màn 12 có 15 trên 55. Người chơi phải dò lâu hơn mới tìm ra mũi tên đúng, nên dễ chạm sai và mất tim hơn.
 - **Nhiều mũi tên hơn:** 39 và 55 so với 7, trên bàn rộng gấp 7 đến 9 lần, phải kéo và phóng to mới nhìn hết.
 - **Ít thời gian hơn:** 4,5 và 4 giây cho mỗi mũi tên so với 6 giây. Áp lực thời gian của màn 1 là 0/100, của màn 12 là 40/100.
 
