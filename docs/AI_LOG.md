@@ -126,7 +126,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Chủ dự án quyết định:** duyệt M1, cho làm M3 song song trong lúc tự chơi thử M2. Nút Back trên Android mở Pause, bấm lần nữa thì chơi tiếp. Xóa file tạm của Unity khỏi lịch sử git.
 - **Agent:** Claude Opus 5.5, luồng chính. Viết lại ba commit cuối bằng `git filter-branch` để bỏ thư mục `.utmp/`, rồi force push. Nội dung code sau khi viết lại giống hệt trước, và không commit nào trên `main` còn chứa `.utmp/`. GitHub có thể vẫn giữ commit cũ nếu ai biết mã hash, cho tới khi GitHub tự dọn.
 
-### 08:45 · Chủ dự án duyệt M2
+### 09:00 đến 09:10 · Chủ dự án duyệt M2 và đổi âm Release
 
 - **Chủ dự án quyết định:** duyệt M2, chuyển #5 đến #8 sang `Done`.
 - **Chủ dự án quyết định:** âm Release nghe hơi đặc, đổi sang bản "cao và sạch": 0,18 giây, trượt 700 lên 1800 Hz, bỏ họa âm, hệ số 0,40, tiếng xì 0,04. Hàm `Tone` nhận mức họa âm làm tham số, mặc định 0,25, để 6 âm còn lại giữ nguyên.
