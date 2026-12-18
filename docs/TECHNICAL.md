@@ -95,14 +95,15 @@ Chỉ riêng số mũi tên đã dự đoán được nhiều. Điểm cấu tr�
 | Unity Editor | EditMode 2/2, PlayMode 12/12. 15 mã hash màn mẫu trùng với .NET. |
 | Bản build macOS | Smoke test 34/34: chạm, kéo, pinch, Hint, Freeze, Pause, khôi phục ván bị tắt ngang, thắng, thua cả hai kiểu, chơi đủ 12 màn bằng chạm. |
 | Máy ảo Android 15, IL2CPP ARM64 | Cùng smoke test đó, 34/34, gồm cả bước so hash màn mẫu. Input thật của hệ thống qua adb: chạm mũi tên bị chắn và mũi tên thoáng, nút Back, ra Home rồi quay lại, khôi phục sau force stop. Pinch hai ngón thật qua UI Automator. Hệ thống ghi nhận lệnh rung. |
+| Pixel 8 thật, chủ dự án tự thử | APK: chạm, kéo, pinch, nút Back, thắng, thua, Retry, âm thanh, rung, lưu ván sau khi tắt app. Bản web trên trình duyệt của điện thoại cũng chạy được. Chưa đo FPS. |
 | Clone sạch từ GitHub | `dotnet test` 122/122, campaign sinh lại giống hệt, EditMode 2/2, PlayMode 12/12, build macOS và APK đều thành công. |
 | Bản web, Chrome 159 headless có GPU thật (ANGLE Metal) | Thao tác bằng chuột thật giả lập qua Chrome DevTools Protocol. Âm thanh ở trạng thái `suspended` trước cú bấm đầu và `running` sau đó. Bấm mũi tên bị chắn mất tim, bấm mũi tên thoáng thì thả. Cuộn để phóng to, kéo để di chuyển bàn mà không mất tim. Esc và nút Pause mở rồi đóng Pause. Thắng màn 1, thua vì hết tim và vì hết giờ ở màn 2, Retry. Tiến độ còn sau khi tải lại trang. Khung điện thoại 390×844 giả lập vẫn hiển thị đủ. |
 | Bản web, trình duyệt xem trước của T3 (Chromium) | Trang dọc 9:16 ở giữa. Hint, Freeze. Ván dở (số tim, mũi tên đã thả, đồng hồ) còn nguyên sau khi tải lại trang. Công cụ này không gửi được sự kiện cuộn và kéo vào canvas nên phần đó thử bằng Chrome ở trên. |
 
 Chưa kiểm:
 
-- Điện thoại thật. Máy ảo dùng đồ họa phần mềm nên không nói được gì về hiệu năng.
-- Nghe âm thanh trên máy. Máy ảo chạy không có audio.
+- Hiệu năng: chưa đo FPS bằng Profiler, mới thử trên một điện thoại thật.
+- Safari, Firefox và iPhone.
 - Hai hộp thoại Export JSON và Open JSON của Level Lab, vì chúng cần người bấm.
 
 ## Thành phần bên thứ ba
