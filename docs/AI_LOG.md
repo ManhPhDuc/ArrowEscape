@@ -131,7 +131,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Chủ dự án quyết định:** duyệt M2, chuyển #5 đến #8 sang `Done`.
 - **Chủ dự án quyết định:** âm Release nghe hơi đặc, đổi sang bản "cao và sạch": 0,18 giây, trượt 700 lên 1800 Hz, bỏ họa âm, hệ số 0,40, tiếng xì 0,04. Hàm `Tone` nhận mức họa âm làm tham số, mặc định 0,25, để 6 âm còn lại giữ nguyên.
 
-### 08:45 đến 09:20 · M3: nút Back, âm Release, smoke test trên Android
+### 08:45 đến 09:10 · M3: nút Back, âm Release, smoke test trên Android
 
 - **Agent:** Claude Opus 5.5, luồng chính. Làm tại chỗ vì việc này cần điều khiển máy ảo và Unity liên tục.
 - **File:** `GameFlow.cs`, `Sfx.cs`, `PlayerBuilds.cs`, `Tests/Smoke`, `Tests/PlayMode/PlayTests.cs`, `tools/smoke-android.sh`.
@@ -146,7 +146,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
   - Android hiện hộp thoại xác nhận chế độ toàn màn hình, nên script tắt hộp thoại này trước khi chạy.
 - **Smoke macOS bị hỏng hai lần** trong lúc chủ dự án đang dùng máy: chạm vào bàn chơi không được tính, còn nút HUD và thao tác kéo vẫn chạy. Giả thuyết: bài test cho game nhận input khi không có focus, nên chuột thật bị tính là ngón tay thứ nhất bị kẹt. Đã sửa bằng cách tắt mọi thiết bị thật trong bản smoke, sau đó chạy lại đạt 34/34. Chưa tái hiện được lỗi một cách chủ động, nên đây mới là giả thuyết khớp với triệu chứng. Bản phát hành không bật chế độ nhận input khi không có focus.
 
-### 09:10 đến 09:30 · M3: QA bản phát hành trên máy ảo Android
+### 09:12 đến 09:28 · M3: QA bản phát hành trên máy ảo Android
 
 - **Agent:** Claude Opus 5.5, luồng chính.
 - **Cách thử:** cài APK phát hành, rồi điều khiển bằng sự kiện thật của Android qua `adb shell input` và chụp màn hình. Không dùng chạm ảo của smoke test.
@@ -160,7 +160,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Kiểm chứng sau khi sửa:** `dotnet test` 122/122, EditMode 2/2, PlayMode 12/12, smoke macOS 34/34, smoke Android 34/34.
 - **Chưa kiểm tra:** chưa nghe âm thanh vì máy ảo chạy không có audio. Chưa thử điện thoại thật. Số đo hiệu năng trên máy ảo dùng đồ họa phần mềm nên không đại diện.
 
-### 09:35 đến 09:45 · M3: pinch bằng UI Automator
+### 09:28 đến 09:31 · M3: pinch bằng UI Automator
 
 - **Agent:** Claude Opus 5.5, luồng chính.
 - **File:** `tools/pinch`.
