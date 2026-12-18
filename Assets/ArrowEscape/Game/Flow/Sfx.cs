@@ -41,7 +41,7 @@ namespace ArrowEscape.Game
             source.mute = Muted;
             _clips = new AudioClip[Enum.GetValues(typeof(Sound)).Length];
             Add(Sound.Tap, 0.07f, t => Tone(t, 620f, 620f, 0.07f) * 0.5f);
-            Add(Sound.Release, 0.26f, t => Tone(t, 420f, 1250f, 0.26f) * 0.45f + Hiss(t, 0.26f) * 0.10f);
+            Add(Sound.Release, 0.18f, t => Tone(t, 700f, 1800f, 0.18f, 0f) * 0.40f + Hiss(t, 0.18f) * 0.04f);
             Add(Sound.Blocked, 0.24f, t => Tone(t, 190f, 85f, 0.24f) * 0.75f + Hiss(t, 0.05f) * 0.3f);
             Add(Sound.Hint, 0.5f, t => Notes(t, 0.09f, 0.32f, 784f, 1047f, 1319f) * 0.4f);
             Add(Sound.Freeze, 0.7f, t => Notes(t, 0.06f, 0.4f, 2637f, 2093f, 1760f, 1397f) * 0.25f + Hiss(t, 0.6f) * 0.08f);
@@ -71,15 +71,18 @@ namespace ArrowEscape.Game
             _clips[(int)sound] = clip;
         }
 
-        /// <summary>A soft tone that glides between two pitches and dies away. The phase is the integral of the pitch.</summary>
-        private static float Tone(float t, float from, float to, float seconds)
+        /// <summary>
+        /// A soft tone that glides between two pitches and dies away. The phase is the integral of the pitch.
+        /// The octave above is mixed in at <paramref name="overtone"/>.
+        /// </summary>
+        private static float Tone(float t, float from, float to, float seconds, float overtone = 0.25f)
         {
             if (t < 0f || t >= seconds)
             {
                 return 0f;
             }
             float phase = 2f * Mathf.PI * (from * t + (to - from) * t * t / (2f * seconds));
-            return (Mathf.Sin(phase) + 0.25f * Mathf.Sin(2f * phase)) * Envelope(t, seconds);
+            return (Mathf.Sin(phase) + overtone * Mathf.Sin(2f * phase)) * Envelope(t, seconds);
         }
 
         /// <summary>Notes that start one after another and ring over each other.</summary>

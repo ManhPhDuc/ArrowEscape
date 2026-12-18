@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using ArrowEscape.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ArrowEscape.Game
 {
@@ -105,6 +106,12 @@ namespace ArrowEscape.Game
 
         private void Update()
         {
+            // The Input System reports the Android back button as Escape.
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                OnBack();
+            }
             if (!IsPlaying)
             {
                 return;
@@ -198,6 +205,18 @@ namespace ArrowEscape.Game
             _session.Pause();
             sfx.Play(Sound.Tap);
             pausePopup.Open();
+        }
+
+        private void OnBack()
+        {
+            if (pausePopup.IsOpen)
+            {
+                OnResume();
+            }
+            else
+            {
+                OnPause();
+            }
         }
 
         private void OnResume()

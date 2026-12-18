@@ -17,12 +17,16 @@ namespace ArrowEscape.Editor
         public static void MacOSSmoke() => Build(BuildTarget.StandaloneOSX, "Builds/ArrowEscapeSmoke.app", "ARROW_SMOKE");
 
         [MenuItem("Tools/Arrow Escape/Build Android APK")]
-        public static void Android()
+        public static void Android() => BuildAndroid("Builds/ArrowEscape.apk");
+
+        public static void AndroidSmoke() => BuildAndroid("Builds/ArrowEscapeSmoke.apk", "ARROW_SMOKE");
+
+        private static void BuildAndroid(string path, params string[] defines)
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             EditorUserBuildSettings.buildAppBundle = false;
-            Build(BuildTarget.Android, "Builds/ArrowEscape.apk");
+            Build(BuildTarget.Android, path, defines);
         }
 
         private static void Build(BuildTarget target, string path, params string[] defines)

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -18,6 +19,11 @@ namespace ArrowEscape.Tests
         {
             Application.runInBackground = true;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            // The test runs in the background, so a real mouse used in another window would reach it as a stuck finger.
+            foreach (InputDevice device in InputSystem.devices.ToArray())
+            {
+                InputSystem.DisableDevice(device);
+            }
             _screen = InputSystem.AddDevice<Touchscreen>();
             _marker = CreateMarker();
         }

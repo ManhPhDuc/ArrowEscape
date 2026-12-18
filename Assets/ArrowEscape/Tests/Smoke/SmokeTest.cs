@@ -12,7 +12,8 @@ using Debug = UnityEngine.Debug;
 namespace ArrowEscape.Tests
 {
     /// <summary>
-    /// Plays the built game through virtual touches and checks what happens. tools/smoke.sh starts it three times:
+    /// Plays the built game through virtual touches and checks what happens. tools/smoke.sh (macOS) and
+    /// tools/smoke-android.sh start it three times:
     ///   first   plays part of level 1, then kills its own process without a clean exit
     ///   second  checks that the attempt came back, then wins, loses both ways, restarts and finishes the campaign
     ///   demo    plays for the camera and saves every frame
@@ -38,14 +39,15 @@ namespace ArrowEscape.Tests
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void StartFromCommandLine()
         {
-            string[] args = Environment.GetCommandLineArgs();
+            string[] args = ReadArgs();
             int index = Array.IndexOf(args, "-smoke");
             if (index < 0)
             {
                 return;
             }
             _mode = args[index + 1];
-            _folder = args[index + 2];
+            _folder = Path.Combine(Application.persistentDataPath, args[index + 2]);
+            Directory.CreateDirectory(_folder);
             SaveStore.FilePath = Path.Combine(_folder, "save.json");
             if (_mode == "demo")
             {
@@ -53,6 +55,19 @@ namespace ArrowEscape.Tests
                 SaveStore.Write(new SaveData { CurrentLevel = 0 });
             }
             DontDestroyOnLoad(new GameObject("Smoke Test", typeof(SmokeTest)));
+        }
+
+        /// <summary>An Android app gets no command line, so there the arguments come from a file the script pushes, used once.</summary>
+        private static string[] ReadArgs()
+        {
+            string file = Path.Combine(Application.persistentDataPath, "smoke-args.txt");
+            if (Application.platform != RuntimePlatform.Android || !File.Exists(file))
+            {
+                return Environment.GetCommandLineArgs();
+            }
+            string[] args = File.ReadAllText(file).Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+            File.Delete(file);
+            return args;
         }
 
         private IEnumerator Start()
@@ -137,7 +152,20 @@ namespace ArrowEscape.Tests
             // The save written by that tap is all the next launch may rely on.
             File.WriteAllText(SnapshotPath, File.ReadAllText(SaveStore.FilePath));
             WriteResults();
+            KillWithoutCleanExit();
+        }
+
+        private static void KillWithoutCleanExit()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Mono's Process.Kill is not supported on Android.
+            using (var process = new AndroidJavaClass("android.os.Process"))
+            {
+                process.CallStatic("killProcess", process.CallStatic<int>("myPid"));
+            }
+#else
             Process.GetCurrentProcess().Kill();
+#endif
         }
 
         private IEnumerator Second()
@@ -307,9 +335,10 @@ namespace ArrowEscape.Tests
 
         private IEnumerator Shot(string name)
         {
-            ScreenCapture.CaptureScreenshot(Path.Combine(_folder, name + ".png"));
-            yield return null;
-            yield return null;
+            yield return new WaitForEndOfFrame();
+            Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+            File.WriteAllBytes(Path.Combine(_folder, name + ".png"), shot.EncodeToPNG());
+            Destroy(shot);
         }
 
         /// <summary>An exception ends the coroutine that plays, so there is nothing left to wait for.</summary>

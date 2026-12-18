@@ -114,6 +114,19 @@ namespace ArrowEscape.Tests
         }
 
         [UnityTest]
+        public IEnumerator Back_opens_pause_and_back_again_resumes()
+        {
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return OpenGame();
+            PressAndRelease(keyboard.escapeKey);
+            yield return null;
+            Assert.AreEqual(SessionStatus.Paused, Session.Status);
+            PressAndRelease(keyboard.escapeKey);
+            yield return null;
+            Assert.AreEqual(SessionStatus.Playing, Session.Status);
+        }
+
+        [UnityTest]
         public IEnumerator Nothing_counts_while_the_arrows_appear()
         {
             yield return LoadScene();
