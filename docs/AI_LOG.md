@@ -159,3 +159,11 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 - **Lỗi tìm được:** sau khi mở app, lần bấm Back đầu tiên bị bỏ qua. Log tạm cho thấy máy ảo khai báo 15 bàn phím. `Keyboard.current` là bàn phím được thêm sau cùng, còn Back lại đến từ bàn phím đầu tiên. Đã đổi sang một `InputAction` nghe phím Escape của mọi bàn phím. Test PlayMode với hai bàn phím đỏ trước khi sửa, xanh sau khi sửa. Trên máy ảo, sau hai lần mở app, lần bấm Back đầu tiên đều mở Pause.
 - **Kiểm chứng sau khi sửa:** `dotnet test` 122/122, EditMode 2/2, PlayMode 12/12, smoke macOS 34/34, smoke Android 34/34.
 - **Chưa kiểm tra:** chưa nghe âm thanh vì máy ảo chạy không có audio. Chưa thử điện thoại thật. Số đo hiệu năng trên máy ảo dùng đồ họa phần mềm nên không đại diện.
+
+### 09:35 đến 09:45 · M3: pinch bằng UI Automator
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **File:** `tools/pinch`.
+- **Cách làm:** `adb input` không gửi được hai ngón tay, nên luồng chính viết một lớp Java nhỏ chạy bằng `uiautomator runtest` có sẵn trên máy ảo. Lớp này biên dịch bằng `javac` và `d8` có trong SDK của Unity, dựa trên các lớp stub chỉ dùng lúc biên dịch.
+- **Lỗi gặp phải:** UI Automator v1 trên Android 15 thiếu annotation `android.test.RepetitiveTest`, nên đã đóng gói kèm một bản thay thế. Lần đầu lại gọi sai tên hàm, phải đọc danh sách hàm thật trong `uiautomator.jar` của máy ảo bằng `dexdump` rồi sửa thành `performTwoPointerGesture`.
+- **Kết quả:** trong APK phát hành, pinch ra thì bàn phóng to, pinch vào thì thu nhỏ lại. Số tim và số mũi tên không đổi. Ảnh ở `docs/media/android-pinch.png`.
