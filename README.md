@@ -36,7 +36,7 @@ Em chọn **Maze Out! – Tap Puzzle** của Grand Games. Arrow Escape dựng l�
 - Bản web (WebGL) chơi bằng chuột: bấm để thả mũi tên, kéo để di chuyển bàn, cuộn để phóng to. Trang giữ khung dọc ở giữa màn hình laptop và co theo bề ngang điện thoại. Ván dở vẫn còn sau khi tải lại trang.
 - Bộ sinh màn theo seed. Màn được dựng ngược từ lời giải nên luôn giải được. Cùng một seed cho ra cùng một màn, giống từng byte trên .NET, Unity Editor, bản macOS và bản Android IL2CPP.
 - Solver, bộ đo độ khó, cửa sổ Level Lab trong Unity Editor, công cụ dòng lệnh .NET, và benchmark 200 màn.
-- Kiểm chứng: 122 test .NET và 14 test Unity. Một smoke test 34 bước chơi bằng chạm ảo trong bản build macOS và trong APK trên máy ảo Android 15. Ngoài ra đã thử APK bằng chạm thật qua adb và pinch hai ngón qua UI Automator. Chi tiết ở [docs/TECHNICAL.md](docs/TECHNICAL.md).
+- Kiểm chứng: 122 test .NET và 14 test Unity. Một smoke test 34 bước chơi bằng chạm ảo trong bản build macOS và trong APK trên máy ảo Android 15. Ngoài ra đã thử APK bằng chạm thật qua adb và pinch hai ngón qua UI Automator. Em đã tự cài APK và chơi thử trên Pixel 8: chạm, kéo, pinch, nút Back, thắng, thua, Retry, âm thanh, rung và lưu ván sau khi tắt app đều đạt. Chi tiết ở [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 **Chưa làm được, và chỗ yếu**
 
@@ -44,24 +44,30 @@ Em chọn **Maze Out! – Tap Puzzle** của Grand Games. Arrow Escape dựng l�
 - Bot trong benchmark chỉ kiểm một con đường dẫn tới thua: vội nên nhìn sót vật chắn. Bot chưa thua lần nào vì hết giờ, nên chưa kiểm được việc thua do thời gian. Bot cũng không bị ảnh hưởng bởi độ gấp khúc của mũi tên, nên phần điểm gấp khúc chưa được kiểm.
 - Nhãn Normal, Hard, Super Hard chỉ dựa vào cấu trúc bàn, chưa tính thời gian của từng màn. Áp lực thời gian được đo và báo riêng.
 - Chưa có dữ liệu người chơi thật.
-- Chưa thử trên điện thoại thật. Máy ảo dùng đồ họa phần mềm nên không nói được gì về hiệu năng. Âm thanh chưa được nghe trên Android vì máy ảo chạy không có audio.
-- Bản web mới được thử trên Chrome máy tính (Chrome 159 chạy headless, có GPU thật). Chưa thử Safari, Firefox hay trình duyệt trên điện thoại thật; khung điện thoại chỉ được giả lập trong Chrome. Trên web không có rung, và âm thanh chỉ bật sau cú bấm đầu tiên (luật của trình duyệt). Âm thanh trên web cũng chưa được nghe bằng tai. Link web chỉ mở được khi repo chuyển sang public và GitHub Pages được bật.
+- Mới thử trên một điện thoại thật (Pixel 8) và chưa đo FPS bằng Profiler, nên chưa nói được gì về hiệu năng trên máy yếu.
+- Bản web mới được thử trên Chrome máy tính (Chrome 159 chạy headless, có GPU thật). Chưa thử Safari, Firefox hay trình duyệt trên điện thoại thật; khung điện thoại chỉ được giả lập trong Chrome. Trên web không có rung, và âm thanh chỉ bật sau cú bấm đầu tiên (luật của trình duyệt).
 
 ## 3. Màn 5 khó hơn màn 1 ở chỗ nào? Tăng độ khó bằng cách nào?
 
-| | Màn 1 | Màn 5 |
-|---|---|---|
-| Cỡ bàn | 5×6 | 8×11 |
-| Số mũi tên | 7 | 19 |
-| Số đợt | 3 | 5 |
-| Độ chật | 27% | 41% |
-| Thời gian cho mỗi mũi tên | 6,0 giây | 4,5 giây |
-| Điểm cấu trúc, nhãn | 24, Normal | 36, Normal |
+Em làm 12 màn theo một đường cong độ khó có lên có xuống, không tăng đều. Hai đỉnh khó nhất là màn 7 và màn 12 (Super Hard). Màn 5 là màn nghỉ ngay sau màn Hard đầu tiên (màn 4), nhưng vẫn khó hơn màn 1.
 
-- **Số đợt** là số lượt cần để dọn bàn khi mỗi lượt thả hết các mũi tên đang thoáng. Nó bằng độ dài chuỗi chắn dài nhất. Màn 5 cần 5 đợt, màn 1 chỉ cần 3.
-- **Độ chật** là tỷ lệ trung bình các mũi tên đang bị chắn ở mỗi đợt. Ở màn 5, trung bình khoảng 4 trên 10 mũi tên đang bị chắn, so với gần 3 trên 10 ở màn 1. Người chơi có nhiều cơ hội chạm sai hơn.
-- Màn 5 có số mũi tên gần gấp ba, nhưng mỗi mũi tên lại có ít thời gian hơn.
-- Ngược lại, mũi tên ở màn 5 ít gấp khúc hơn màn 1 (48% so với 63% số chỗ có thể gấp).
+| | Màn 1 | Màn 5 | Màn 7 | Màn 12 |
+|---|---|---|---|---|
+| Cỡ bàn | 5×6 | 8×11 | 12×17 | 14×20 |
+| Số mũi tên | 7 | 19 | 39 | 55 |
+| Số đợt | 3 | 5 | 10 | 11 |
+| Độ chật | 27% | 41% | 65% | 64% |
+| Thời gian cho mỗi mũi tên | 6,0 giây | 4,5 giây | 4,5 giây | 4,0 giây |
+| Điểm cấu trúc, nhãn | 24, Normal | 36, Normal | 62, Super Hard | 70, Super Hard |
+
+So với màn 1, hai màn đỉnh khó hơn ở bốn chỗ:
+
+- **Chuỗi chắn dài hơn.** Số đợt là số lượt cần để dọn bàn khi mỗi lượt thả hết các mũi tên đang thoáng, bằng độ dài chuỗi chắn dài nhất. Màn 1 dọn trong 3 đợt, màn 7 cần 10 và màn 12 cần 11. Người chơi phải lần ngược nhiều tầng mới biết mũi tên nào thả được.
+- **Bàn chật hơn.** Độ chật là tỷ lệ trung bình các mũi tên đang bị chắn ở mỗi đợt. Ở màn 1, chạm bừa thì khoảng 7 trên 10 lần trúng mũi tên thả được. Ở màn 7 và 12 chỉ khoảng 1 trên 3, nên dễ chạm sai và mất tim hơn nhiều.
+- **Nhiều mũi tên hơn:** 39 và 55 so với 7, trên bàn rộng gấp 7 đến 9 lần, phải kéo và phóng to mới nhìn hết.
+- **Ít thời gian hơn:** 4,5 và 4 giây cho mỗi mũi tên so với 6 giây. Áp lực thời gian của màn 1 là 0/100, của màn 12 là 40/100.
+
+Màn 5 khó hơn màn 1 theo đúng các hướng đó nhưng nhẹ hơn: 19 mũi tên, 5 đợt, độ chật 41%, 4,5 giây cho mỗi mũi tên.
 
 Độ khó được tăng bằng các nút chỉnh của bộ sinh màn: bàn lớn hơn, mũi tên dài hơn, đặt mũi tên từ giữa bàn ra để tạo chuỗi chắn dài, và giảm thời gian cho mỗi mũi tên từ 6 xuống 4 giây. Bộ sinh màn thử lại cho tới khi nhãn khớp với mục tiêu của ô đó, và seed của mỗi màn được chọn sao cho bàn kín và có ít mũi tên chỉ dài hai ô.
 
@@ -82,13 +88,13 @@ Cả 12 màn:
 | 11 | 9×12 | 21 | 6 | 42 | Normal | 4,0 |
 | 12 | 14×20 | 55 | 11 | 70 | Super Hard | 4,0 |
 
-Màn 5 nhẹ hơn màn 4 là chủ ý: nó tạo nhịp nghỉ sau màn Hard đầu tiên. Màn 8 và màn 11 cũng là nhịp nghỉ. Màn 12 Super Hard là đỉnh cao nhất. Thời gian cho mỗi mũi tên thì chỉ giảm dần, không lên xuống.
+Màn 5, 8 và 11 là nhịp nghỉ sau các màn khó. Màn 7 và màn 12 (Super Hard) là hai đỉnh, màn 12 cao nhất. Thời gian cho mỗi mũi tên thì chỉ giảm dần, không lên xuống.
 
 ## 4. Nếu có thêm 1 tuần, bạn làm gì trước tiên?
 
 Việc đầu tiên là cho người thật chơi trên điện thoại thật.
 
-1. Gửi APK cho 5 đến 10 người. Ghi lại ở mỗi màn: số lần chạm sai, thời gian, thắng hay thua, và lúc bỏ cuộc. Cùng lúc đo FPS, nghe âm thanh và thử rung trên máy thật.
+1. Gửi APK cho 5 đến 10 người. Ghi lại ở mỗi màn: số lần chạm sai, thời gian, thắng hay thua, và lúc bỏ cuộc. Cùng lúc đo FPS trên vài máy, nhất là máy yếu.
 2. So số liệu đó với điểm độ khó để hiệu chỉnh trọng số và ngưỡng nhãn. Kiểm xem thời gian có làm màn khó hơn không, rồi quyết định có đưa thời gian vào nhãn hay không.
 3. Sau đó mới thêm màn mới hoặc cơ chế mới.
 

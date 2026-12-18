@@ -117,4 +117,4 @@ Chưa kiểm:
 
 ## AI được dùng thế nào
 
-Các agent AI viết phần lớn mã, test, công cụ và tài liệu. Chủ dự án viết brief với AI hỗ trợ rà soát, và duyệt từng mốc. [AI_LOG.md](AI_LOG.md) ghi lại từng việc: model nào làm, đổi những gì, kiểm chứng ra sao, lỗi gì và sửa thế nào, quyết định nào là của chủ dự án. [PROGRESS.md](../PROGRESS.md) theo dõi các mốc và GitHub Issue.
+Các agent AI viết phần lớn mã, test, công cụ và tài liệu. Chủ dự án soạn brief cùng Gemini 4 Neon, Claude Opus 5.5 rà soát, và duyệt từng mốc. [AI_LOG.md](AI_LOG.md) tóm tắt từng việc theo mẫu của đề: công cụ nào, AI làm gì, chủ dự án sửa hoặc kiểm tra gì. [PROGRESS.md](../PROGRESS.md) theo dõi các mốc và GitHub Issue.

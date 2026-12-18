@@ -12,9 +12,9 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | M2 | HUD, popup, hỗ trợ, âm thanh, lưu ván | #6 | Done | Smoke macOS 34/34, ván dở còn nguyên sau khi kill process |
 | M2 | Level Lab trong Editor | #7 | Done | [Ảnh cửa sổ](docs/media/level-lab.png), Play This Level trùng hash với CLI |
 | M2 | Build macOS, smoke test, video, ảnh | #8 | Done | [Video](docs/media/gameplay.mp4), [ảnh](docs/media), `tools/smoke.sh` 34/34 |
-| M3 | APK ARM64 và QA trên máy ảo Android | #9 | In review | Smoke Android IL2CPP 34/34, QA bằng adb, [pinch thật](docs/media/android-pinch.png) |
+| M3 | APK ARM64 và QA trên máy ảo Android | #9 | Done | Smoke Android IL2CPP 34/34, QA bằng adb, [pinch thật](docs/media/android-pinch.png), chủ dự án thử trên Pixel 8 |
 | M4 | README, AI log, thử clone sạch | #10 | In review | [README](README.md), [docs/TECHNICAL.md](docs/TECHNICAL.md), [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0), clone sạch đạt |
-| Web | Bản WebGL trên GitHub Pages | #11 | In review | Chrome 159: chuột, Pause, Hint, Freeze, thắng, thua 2 kiểu, Retry, reload; nhánh gh-pages; Pages bị từ chối (private) |
+| Web | Bản WebGL trên GitHub Pages | #11 | Done | Chrome 159: chuột, Pause, Hint, Freeze, thắng, thua 2 kiểu, Retry, reload; [GitHub Pages](https://manhphduc.github.io/ArrowEscape/), chủ dự án thử |
 
 ## CP1
 
@@ -24,10 +24,12 @@ Sau đó chủ dự án duyệt M2 (#5 đến #8 chuyển `Done`) và quyết đ
 
 ## CP2
 
-M3 và M4 đã xong phần việc của agent và đang chờ chủ dự án duyệt. Link nộp APK: [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0). Còn chờ chủ dự án: viết phần "vì sao" ở câu 1 của README, điền các ô "(chủ dự án điền)" trong bảng tóm tắt của AI_LOG, và chuyển repo sang public hoặc mời người chấm.
+Chủ dự án tự cài APK và chơi thử trên Pixel 8, thử bản web, rồi duyệt M3 (#9) và bản web (#11), chuyển `Done`. Link nộp APK: [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0).
+
+M4 (#10) vẫn `In review`. Chủ dự án yêu cầu: AI_LOG chỉ giữ bảng tóm tắt theo mẫu của đề, bỏ nhật ký chi tiết; câu 3 của README nói rõ đường cong 12 màn và so hai màn khó nhất (7 và 12) với màn 1; cập nhật README theo kết quả thử trên điện thoại thật.
 
 ## Bản web
 
 10:47: chủ dự án quyết định làm thêm bản chơi trên web (Unity WebGL, GitHub Pages), làm song song trong lúc CP2 chờ duyệt. Hạn 13:30, nếu 13:00 chưa chạy được trên trình duyệt thì dừng và báo. APK vẫn là bản nộp chính.
 
-Kết quả: bản web chạy được trên Chrome máy tính. Nhánh `gh-pages` đã có bản build. GitHub từ chối bật Pages vì repo đang private ở gói miễn phí (lỗi 422). Khi chủ dự án chuyển repo sang public thì cần bật Pages từ nhánh `gh-pages`, thư mục gốc. Chưa thử Safari, Firefox, điện thoại thật, và chưa nghe âm thanh bằng tai. Chi tiết ở AI_LOG.
+Kết quả: bản web chạy được trên Chrome máy tính. Lúc đầu GitHub từ chối bật Pages vì repo private (lỗi 422). Sau khi chủ dự án chuyển repo sang public, Pages được bật từ nhánh `gh-pages` và chạy ở [manhphduc.github.io/ArrowEscape](https://manhphduc.github.io/ArrowEscape/). Chưa thử Safari và Firefox.
