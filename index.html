@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arrow Escape</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #dce6f6; font-family: system-ui, sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+    /* A portrait stage: as tall as the window, 9:16 wide. On a phone held upright it fills the screen. */
+    #stage { position: relative; height: 100vh; height: 100dvh; aspect-ratio: 9 / 16; max-width: 100vw; box-shadow: 0 0 40px rgba(30, 50, 90, 0.18); }
+    @media (max-aspect-ratio: 9/16) { #stage { width: 100vw; aspect-ratio: auto; box-shadow: none; } }
+    #unity-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #eef3fb; color: #1d2b4f; }
+    #bar { width: 60%; height: 10px; border-radius: 5px; background: #cbd7ee; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #2f6bff; transition: width 0.2s; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading"><strong>Arrow Escape</strong><div id="bar"><div id="fill"></div></div><span id="message">Loading</span></div>
+  </div>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const config = {
+      dataUrl: "Build/Web.data.unityweb",
+      frameworkUrl: "Build/Web.framework.js.unityweb",
+      codeUrl: "Build/Web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "ManhPhDuc",
+      productName: "Arrow Escape",
+      productVersion: "1.0",
+      // Writes to the save file reach the browser's storage without a call from the game.
+      autoSyncPersistentDataPath: true,
+    };
+    const script = document.createElement("script");
+    script.src = "Build/Web.loader.js";
+    script.onload = () => {
+      createUnityInstance(canvas, config, progress => {
+        document.querySelector("#fill").style.width = 100 * progress + "%";
+      }).then(() => {
+        document.querySelector("#loading").remove();
+        canvas.focus();
+      }).catch(error => {
+        document.querySelector("#message").textContent = "The game could not start: " + error;
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
