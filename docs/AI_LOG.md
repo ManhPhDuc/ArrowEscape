@@ -120,3 +120,8 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
   - CLI im lặng bỏ qua tùy chọn gõ sai. Nay báo lỗi với tùy chọn lạ, tùy chọn lặp và file thừa. Phần file thừa do luồng chính tìm thêm.
 - **Không sửa theo Astra:** file lưu không giữ thời gian nảy 0,45 giây của mũi tên bị chặn. Agent quyết định giữ nguyên, vì bàn khôi phục được vẽ ở trạng thái đứng yên. Nếu giữ thời gian nảy, game sẽ lờ một lượt chạm mà người chơi không hiểu lý do. Đã ghi rõ trong chú thích và thêm test.
 - **Kiểm chứng sau khi sửa:** `dotnet test` 122/122, EditMode 2/2, PlayMode 11/11, smoke macOS 34/34. File campaign và CSV benchmark sinh lại không đổi. Đã build lại bản macOS.
+
+### 08:40 · Duyệt CP1
+
+- **Chủ dự án quyết định:** duyệt M1, cho làm M3 song song trong lúc tự chơi thử M2. Nút Back trên Android mở Pause, bấm lần nữa thì chơi tiếp. Xóa file tạm của Unity khỏi lịch sử git.
+- **Agent:** Claude Opus 5.5, luồng chính. Viết lại ba commit cuối bằng `git filter-branch` để bỏ thư mục `.utmp/`, rồi force push. Nội dung code sau khi viết lại giống hệt trước, và không commit nào trên `main` còn chứa `.utmp/`. GitHub có thể vẫn giữ commit cũ nếu ai biết mã hash, cho tới khi GitHub tự dọn.
