@@ -13,7 +13,7 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | M2 | Level Lab trong Editor | #7 | Done | [Ảnh cửa sổ](docs/media/level-lab.png), Play This Level trùng hash với CLI |
 | M2 | Build macOS, smoke test, video, ảnh | #8 | Done | [Video](docs/media/gameplay.mp4), [ảnh](docs/media), `tools/smoke.sh` 34/34 |
 | M3 | APK ARM64 và QA trên máy ảo Android | #9 | Done | Smoke Android IL2CPP 34/34, QA bằng adb, [pinch thật](docs/media/android-pinch.png), chủ dự án thử trên Pixel 8 |
-| M4 | README, AI log, thử clone sạch | #10 | In review | [README](README.md), [docs/TECHNICAL.md](docs/TECHNICAL.md), [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0), clone sạch đạt |
+| M4 | README, AI log, thử clone sạch | #10 | Done | [README](README.md), [docs/TECHNICAL.md](docs/TECHNICAL.md), [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0), clone sạch đạt |
 | Web | Bản WebGL trên GitHub Pages | #11 | Done | Chrome 159: chuột, Pause, Hint, Freeze, thắng, thua 2 kiểu, Retry, reload; [GitHub Pages](https://manhphduc.github.io/ArrowEscape/), chủ dự án thử |
 
 ## CP1
@@ -26,7 +26,7 @@ Sau đó chủ dự án duyệt M2 (#5 đến #8 chuyển `Done`) và quyết đ
 
 Chủ dự án tự cài APK và chơi thử trên Pixel 8, thử bản web, rồi duyệt M3 (#9) và bản web (#11), chuyển `Done`. Link nộp APK: [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0).
 
-M4 (#10) vẫn `In review`. Chủ dự án yêu cầu: AI_LOG chỉ giữ bảng tóm tắt theo mẫu của đề, bỏ nhật ký chi tiết; câu 3 của README nói rõ đường cong 12 màn và so hai màn khó nhất (7 và 12) với màn 1; cập nhật README theo kết quả thử trên điện thoại thật.
+Với M4 (#10), chủ dự án yêu cầu: AI_LOG chỉ giữ bảng tóm tắt theo mẫu của đề, bỏ nhật ký chi tiết; câu 3 của README nói rõ đường cong 12 màn và so hai màn khó nhất (7 và 12) với màn 1; cập nhật README theo kết quả thử APK và bản web trên Pixel 8. Sau khi sửa, chủ dự án duyệt M4, chuyển `Done`. CP2 hoàn tất.
 
 ## Bản web
 
