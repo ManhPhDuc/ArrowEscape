@@ -19,7 +19,8 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 | Review chéo Core và CLI | GPT-6 Astra xhigh, Claude Opus 5.5 | Astra tìm 4 điểm, Claude kiểm lại và sửa 3 | Yêu cầu dùng Astra để review chéo |
 | Android: APK, nút Back, QA trên máy ảo | Claude Opus 5.5, adb, UI Automator | Build IL2CPP, chạy smoke test trên Android, tìm và sửa lỗi Back | Quyết định nút Back mở và đóng Pause |
 | Dọn lịch sử git | Claude Opus 5.5 | Xóa 55 file tạm của Unity khỏi lịch sử | Duyệt việc xóa và force push |
-| README và tài liệu nộp bài | Claude Opus 5.5 | Viết README, `docs/TECHNICAL.md`, dịch tài liệu sang tiếng Việt | Đổi README thành 4 câu hỏi của đề, viết bằng tiếng Việt. Tự viết phần "vì sao" ở câu 1 |
+| README và tài liệu nộp bài | Claude Opus 5.5 | Viết README, `docs/TECHNICAL.md`, dịch tài liệu sang tiếng Việt | Đổi README thành 4 câu hỏi của đề, viết bằng tiếng Việt. Câu 1: AI soạn nháp, chủ dự án chọn lý do và chỉnh câu chữ |
+| Bản web trên GitHub Pages | Claude Opus 5.5, Chrome 159 headless | Cài module WebGL, thêm lệnh build và template trang dọc, thử trên trình duyệt, chuẩn bị nhánh `gh-pages` | Quyết định làm thêm bản web, đăng qua nhánh `gh-pages` và không tạo Release mới. Tự chuyển repo sang public |
 
 Nhật ký chi tiết của từng việc nằm ở bên dưới.
 
@@ -194,3 +195,12 @@ Nhật ký chi tiết của từng việc nằm ở bên dưới.
 - **Chủ dự án quyết định:** README viết bằng tiếng Việt vì đề bài và người chấm dùng tiếng Việt. Giao diện game giữ tiếng Anh.
 - **Agent:** Claude Opus 5.5, luồng chính. Viết README tiếng Việt và `docs/TECHNICAL.md` tiếng Việt, dịch trang benchmark, thêm tóm tắt tiếng Việt cho `docs/ART_PROMPTS.md` (các prompt giữ tiếng Anh vì chúng được viết bằng tiếng Anh). Mọi con số trong README lấy từ lệnh `analyze` và file campaign. Luồng chính đã đối chiếu từng câu với mã và sửa 4 chỗ viết sai ở bản nháp tiếng Anh (rung, ô chỉnh cỡ bàn, Solution Step, số hash được kiểm trong bản build).
 - **Clone sạch:** clone repo từ GitHub vào một thư mục mới. Kết quả: `dotnet test` 122/122, campaign sinh lại giống hệt, không file nào chứa đường dẫn riêng của máy này. Unity mở project từ đầu, EditMode 2/2, PlayMode 12/12, không có cảnh báo biên dịch. Build macOS và APK đều thành công.
+
+### 10:47 đến 11:04 · Bản web
+
+- **Chủ dự án quyết định:** làm thêm bản WebGL để chơi trên trình duyệt. Trang dọc, ở giữa màn hình, vừa laptop và điện thoại. Không đổi gameplay. Đăng bằng nhánh `gh-pages`, không đăng lên `main`. Không tạo Release mới. Chủ dự án tự chuyển repo sang public, agent không được làm việc này. APK vẫn là bản nộp chính.
+- **Chủ dự án quyết định:** câu 1 của README chọn Maze Out! – Tap Puzzle của Grand Games và nêu lý do. AI soạn nháp, chủ dự án chọn lý do và chỉnh câu chữ.
+- **Agent:** Claude Opus 5.5, luồng chính. Cài module WebGL từ gói chính thức của Unity vào thư mục Unity hiện có, không dùng Unity Hub. Thêm `PlayerBuilds.Web` và template `Assets/WebGLTemplates/ArrowEscape`. File nén Gzip và bật decompression fallback, vì GitHub Pages không gửi header `Content-Encoding`. Build mất khoảng 2 phút rưỡi, ra khoảng 11 MB.
+- **Thử trên trình duyệt:** công cụ xem trước của T3 (Chromium) bấm được vào canvas nhưng không gửi được sự kiện cuộn và kéo. Vì vậy phần chính được thử trên Google Chrome 159 chạy headless, có GPU thật (ANGLE Metal, Apple M2), điều khiển bằng một script qua Chrome DevTools Protocol. Kết quả: âm thanh chuyển từ `suspended` sang `running` sau cú bấm đầu, bấm, cuộn để phóng to, kéo để di chuyển bàn, Esc và nút Pause, Hint, Freeze, thắng màn 1, thua vì hết tim, thua vì hết giờ, Retry, giữ ván dở và tiến độ sau khi tải lại trang, khung điện thoại 390×844 giả lập.
+- **Chưa kiểm được:** âm thanh bằng tai, Safari, Firefox, trình duyệt trên điện thoại thật.
+- **GitHub Pages:** nhánh `gh-pages` đã được đẩy lên. GitHub từ chối bật Pages với lỗi 422 "Your current plan does not support GitHub Pages for this repository", vì repo đang private ở gói miễn phí. Agent không đổi chế độ của repo.

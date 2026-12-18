@@ -14,7 +14,7 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | M2 | Build macOS, smoke test, video, ảnh | #8 | Done | [Video](docs/media/gameplay.mp4), [ảnh](docs/media), `tools/smoke.sh` 34/34 |
 | M3 | APK ARM64 và QA trên máy ảo Android | #9 | In review | Smoke Android IL2CPP 34/34, QA bằng adb, [pinch thật](docs/media/android-pinch.png) |
 | M4 | README, AI log, thử clone sạch | #10 | In review | [README](README.md), [docs/TECHNICAL.md](docs/TECHNICAL.md), [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0), clone sạch đạt |
-| Web | Bản WebGL trên GitHub Pages | #11 | In progress | |
+| Web | Bản WebGL trên GitHub Pages | #11 | In review | Chrome 159: chuột, Pause, Hint, Freeze, thắng, thua 2 kiểu, Retry, reload; nhánh gh-pages; Pages bị từ chối (private) |
 
 ## CP1
 
@@ -29,3 +29,5 @@ M3 và M4 đã xong phần việc của agent và đang chờ chủ dự án duy
 ## Bản web
 
 10:47: chủ dự án quyết định làm thêm bản chơi trên web (Unity WebGL, GitHub Pages), làm song song trong lúc CP2 chờ duyệt. Hạn 13:30, nếu 13:00 chưa chạy được trên trình duyệt thì dừng và báo. APK vẫn là bản nộp chính.
+
+Kết quả: bản web chạy được trên Chrome máy tính. Nhánh `gh-pages` đã có bản build. GitHub từ chối bật Pages vì repo đang private ở gói miễn phí (lỗi 422). Khi chủ dự án chuyển repo sang public thì cần bật Pages từ nhánh `gh-pages`, thư mục gốc. Chưa thử Safari, Firefox, điện thoại thật, và chưa nghe âm thanh bằng tai. Chi tiết ở AI_LOG.

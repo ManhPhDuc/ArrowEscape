@@ -20,6 +20,7 @@ Trang này gồm cách mở, build và test dự án, cấu trúc mã, công th�
 | Level Lab | Trong Editor: **Tools > Arrow Escape > Level Lab**. |
 | Build macOS | **Tools > Arrow Escape > Build macOS**, ra file `Builds/ArrowEscape.app`. |
 | Build Android | **Tools > Arrow Escape > Build Android APK**, ra file `Builds/ArrowEscape.apk` (IL2CPP, ARM64). |
+| Build Web | Cần module WebGL. **Tools > Arrow Escape > Build Web**, ra thư mục `Builds/Web`. Trang dùng template `Assets/WebGLTemplates/ArrowEscape`. File nén Gzip, có decompression fallback nên chạy được trên host tĩnh không gửi header `Content-Encoding`, ví dụ GitHub Pages. Bản đăng web nằm ở nhánh `gh-pages`. |
 | Test .NET và CLI | Cần .NET 9 SDK. Chạy `cd dotnet && dotnet test`, và `dotnet run --project dotnet/Cli -- --help`. |
 | Smoke test trên macOS | `tools/smoke.sh` build một bản test rồi chơi bằng chạm ảo. |
 | Smoke test trên Android | Bật máy ảo hoặc cắm máy thật, rồi chạy `tools/smoke-android.sh`. |
@@ -95,6 +96,8 @@ Chỉ riêng số mũi tên đã dự đoán được nhiều. Điểm cấu tr�
 | Bản build macOS | Smoke test 34/34: chạm, kéo, pinch, Hint, Freeze, Pause, khôi phục ván bị tắt ngang, thắng, thua cả hai kiểu, chơi đủ 12 màn bằng chạm. |
 | Máy ảo Android 15, IL2CPP ARM64 | Cùng smoke test đó, 34/34, gồm cả bước so hash màn mẫu. Input thật của hệ thống qua adb: chạm mũi tên bị chắn và mũi tên thoáng, nút Back, ra Home rồi quay lại, khôi phục sau force stop. Pinch hai ngón thật qua UI Automator. Hệ thống ghi nhận lệnh rung. |
 | Clone sạch từ GitHub | `dotnet test` 122/122, campaign sinh lại giống hệt, EditMode 2/2, PlayMode 12/12, build macOS và APK đều thành công. |
+| Bản web, Chrome 159 headless có GPU thật (ANGLE Metal) | Thao tác bằng chuột thật giả lập qua Chrome DevTools Protocol. Âm thanh ở trạng thái `suspended` trước cú bấm đầu và `running` sau đó. Bấm mũi tên bị chắn mất tim, bấm mũi tên thoáng thì thả. Cuộn để phóng to, kéo để di chuyển bàn mà không mất tim. Esc và nút Pause mở rồi đóng Pause. Thắng màn 1, thua vì hết tim và vì hết giờ ở màn 2, Retry. Tiến độ còn sau khi tải lại trang. Khung điện thoại 390×844 giả lập vẫn hiển thị đủ. |
+| Bản web, trình duyệt xem trước của T3 (Chromium) | Trang dọc 9:16 ở giữa. Hint, Freeze. Ván dở (số tim, mũi tên đã thả, đồng hồ) còn nguyên sau khi tải lại trang. Công cụ này không gửi được sự kiện cuộn và kéo vào canvas nên phần đó thử bằng Chrome ở trên. |
 
 Chưa kiểm:
 
