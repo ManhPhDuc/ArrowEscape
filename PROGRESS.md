@@ -14,6 +14,7 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | M2 | Build macOS, smoke test, video, ảnh | #8 | Done | [Video](docs/media/gameplay.mp4), [ảnh](docs/media), `tools/smoke.sh` 34/34 |
 | M3 | APK ARM64 và QA trên máy ảo Android | #9 | In review | Smoke Android IL2CPP 34/34, QA bằng adb, [pinch thật](docs/media/android-pinch.png) |
 | M4 | README, AI log, thử clone sạch | #10 | In review | [README](README.md), [docs/TECHNICAL.md](docs/TECHNICAL.md), [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0), clone sạch đạt |
+| Web | Bản WebGL trên GitHub Pages | #11 | In progress | |
 
 ## CP1
 
@@ -24,3 +25,7 @@ Sau đó chủ dự án duyệt M2 (#5 đến #8 chuyển `Done`) và quyết đ
 ## CP2
 
 M3 và M4 đã xong phần việc của agent và đang chờ chủ dự án duyệt. Link nộp APK: [Release v1.0.0](https://github.com/ManhPhDuc/ArrowEscape/releases/tag/v1.0.0). Còn chờ chủ dự án: viết phần "vì sao" ở câu 1 của README, điền các ô "(chủ dự án điền)" trong bảng tóm tắt của AI_LOG, và chuyển repo sang public hoặc mời người chấm.
+
+## Bản web
+
+10:47: chủ dự án quyết định làm thêm bản chơi trên web (Unity WebGL, GitHub Pages), làm song song trong lúc CP2 chờ duyệt. Hạn 13:30, nếu 13:00 chưa chạy được trên trình duyệt thì dừng và báo. APK vẫn là bản nộp chính.
