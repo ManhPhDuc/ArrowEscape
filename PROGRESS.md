@@ -12,7 +12,7 @@ Trạng thái gồm `Todo`, `In progress`, `In review` và `Done`. `In review` n
 | M2 | HUD, popup, hỗ trợ, âm thanh, lưu ván | #6 | Done | Smoke macOS 34/34, ván dở còn nguyên sau khi kill process |
 | M2 | Level Lab trong Editor | #7 | Done | [Ảnh cửa sổ](docs/media/level-lab.png), Play This Level trùng hash với CLI |
 | M2 | Build macOS, smoke test, video, ảnh | #8 | Done | [Video](docs/media/gameplay.mp4), [ảnh](docs/media), `tools/smoke.sh` 34/34 |
-| M3 | APK ARM64 và QA trên máy ảo Android | #9 | In progress | |
+| M3 | APK ARM64 và QA trên máy ảo Android | #9 | In progress | Smoke Android IL2CPP 34/34, [QA bằng adb](docs/media/android-back-pause.png) |
 | M4 | README, AI log, thử clone sạch | #10 | Todo | |
 
 ## CP1

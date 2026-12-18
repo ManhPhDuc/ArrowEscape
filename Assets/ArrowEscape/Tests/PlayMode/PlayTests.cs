@@ -116,7 +116,9 @@ namespace ArrowEscape.Tests
         [UnityTest]
         public IEnumerator Back_opens_pause_and_back_again_resumes()
         {
+            // An Android phone can list several keyboards. Back may come from one that is not Keyboard.current yet.
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            InputSystem.AddDevice<Keyboard>();
             yield return OpenGame();
             PressAndRelease(keyboard.escapeKey);
             yield return null;

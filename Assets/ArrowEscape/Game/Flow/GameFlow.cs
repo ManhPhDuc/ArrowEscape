@@ -34,6 +34,9 @@ namespace ArrowEscape.Game
         private GameSession _session;
         private Level _labLevel;
         private float _unspentMs;
+        // The Input System reports the Android back button as Escape. A phone can list several keyboards and Back may
+        // come from one that is not Keyboard.current, so the action listens to all of them.
+        private InputAction _back;
 
         public GameSession Session => _session;
 
@@ -55,7 +58,12 @@ namespace ArrowEscape.Game
             pausePopup.SecondaryButton.onClick.AddListener(OnStartLevel);
             winPopup.PrimaryButton.onClick.AddListener(OnStartLevel);
             losePopup.PrimaryButton.onClick.AddListener(OnStartLevel);
+            _back = new InputAction("Back", InputActionType.Button, "<Keyboard>/escape");
+            _back.performed += _ => OnBack();
+            _back.Enable();
         }
+
+        private void OnDestroy() => _back.Dispose();
 
         private void Start()
         {
@@ -106,12 +114,6 @@ namespace ArrowEscape.Game
 
         private void Update()
         {
-            // The Input System reports the Android back button as Escape.
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-            {
-                OnBack();
-            }
             if (!IsPlaying)
             {
                 return;
@@ -209,6 +211,10 @@ namespace ArrowEscape.Game
 
         private void OnBack()
         {
+            if (_session == null)
+            {
+                return;
+            }
             if (pausePopup.IsOpen)
             {
                 OnResume();

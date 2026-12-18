@@ -145,3 +145,17 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
   - Khi build Unity, adb server bị khởi động lại, nên script chờ máy ảo kết nối lại.
   - Android hiện hộp thoại xác nhận chế độ toàn màn hình, nên script tắt hộp thoại này trước khi chạy.
 - **Smoke macOS bị hỏng hai lần** trong lúc chủ dự án đang dùng máy: chạm vào bàn chơi không được tính, còn nút HUD và thao tác kéo vẫn chạy. Giả thuyết: bài test cho game nhận input khi không có focus, nên chuột thật bị tính là ngón tay thứ nhất bị kẹt. Đã sửa bằng cách tắt mọi thiết bị thật trong bản smoke, sau đó chạy lại đạt 34/34. Chưa tái hiện được lỗi một cách chủ động, nên đây mới là giả thuyết khớp với triệu chứng. Bản phát hành không bật chế độ nhận input khi không có focus.
+
+### 09:10 đến 09:30 · M3: QA bản phát hành trên máy ảo Android
+
+- **Agent:** Claude Opus 5.5, luồng chính.
+- **Cách thử:** cài APK phát hành, rồi điều khiển bằng sự kiện thật của Android qua `adb shell input` và chụp màn hình. Không dùng chạm ảo của smoke test.
+- **Đạt:**
+  - Chạm mũi tên bị chặn thì mất một tim, chạm mũi tên thoát được thì nó rời bàn.
+  - Haptic được hệ thống ghi nhận: `dumpsys vibrator_manager` có dòng `performHapticFeedback` từ app.
+  - Force stop rồi mở lại thì ván dở trở về đúng tim, mũi tên và thời gian.
+  - Bấm Home rồi quay lại thì game tự Pause.
+  - Icon và tên app hiện đúng trong launcher.
+- **Lỗi tìm được:** sau khi mở app, lần bấm Back đầu tiên bị bỏ qua. Log tạm cho thấy máy ảo khai báo 15 bàn phím. `Keyboard.current` là bàn phím được thêm sau cùng, còn Back lại đến từ bàn phím đầu tiên. Đã đổi sang một `InputAction` nghe phím Escape của mọi bàn phím. Test PlayMode với hai bàn phím đỏ trước khi sửa, xanh sau khi sửa. Trên máy ảo, sau hai lần mở app, lần bấm Back đầu tiên đều mở Pause.
+- **Kiểm chứng sau khi sửa:** `dotnet test` 122/122, EditMode 2/2, PlayMode 12/12, smoke macOS 34/34, smoke Android 34/34.
+- **Chưa kiểm tra:** chưa nghe âm thanh vì máy ảo chạy không có audio. Chưa thử điện thoại thật. Số đo hiệu năng trên máy ảo dùng đồ họa phần mềm nên không đại diện.
