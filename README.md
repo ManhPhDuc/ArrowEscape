@@ -4,7 +4,8 @@ Game giải đố màn hình dọc cho điện thoại, làm bằng Unity 6. M�
 
 - **Chơi trên web:** [manhphduc.github.io/ArrowEscape](https://manhphduc.github.io/ArrowEscape/)
 - **Tải APK:** [ArrowEscape.apk](https://github.com/ManhPhDuc/ArrowEscape/releases/latest/download/ArrowEscape.apk) (Android 8.0 trở lên, ARM64), hoặc xem [trang Release](https://github.com/ManhPhDuc/ArrowEscape/releases/latest).
-- **Video:** [33 giây chơi thử](docs/media/gameplay.mp4), quay từ bản macOS, không có tiếng.
+- **Video em tự chơi:** [xem trên Google Drive](https://drive.google.com/file/d/17ED5yvc8raUULAhtVBY3RVLn1ijeL_Zu/view?usp=sharing).
+- **Video demo:** [33 giây](docs/media/gameplay.mp4) do script điều khiển bằng chạm ảo (màn 1 và màn 7), quay từ bản macOS, không có tiếng.
 
 <p>
   <img src="docs/media/play.png" width="200" alt="Đang chơi">
