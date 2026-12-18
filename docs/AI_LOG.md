@@ -8,7 +8,7 @@ AI viết phần lớn mã nguồn của dự án này. Chủ dự án soạn br
 
 | Việc | Công cụ | AI làm gì | Bạn phải sửa gì |
 |---|---|---|---|
-| Brief và luật chơi | Gemini 4 Neon, Claude Opus 5.5 | Gemini 4 Neon soạn khung brief, mốc thời gian và ràng buộc từ yêu cầu của chủ dự án; Claude Opus 5.5 phản biện các điểm mâu thuẫn (solver, benchmark, công thức điểm) và đề xuất thông số mặc định | Đồng ý các chỉnh sửa kỹ thuật và thông số mặc định Claude đề xuất. Giữ repo private khi làm, tự chuyển public trước khi nộp. Đổi ý cho phép ảnh UI tạo bằng Yonsepo, trước đó brief cấm ảnh AI. Giới hạn code chỉ gồm cơ chế chính, khoảng 3.000–4.000 dòng không tính test |
+| Brief và luật chơi | Gemini 4 Neon, Claude Opus 5.5 | Gemini 4 Neon soạn khung brief, mốc thời gian và ràng buộc từ yêu cầu của chủ dự án; Claude Opus 5.5 phản biện các điểm mâu thuẫn (solver, benchmark, công thức điểm) và đề xuất thông số mặc định | Đồng ý các chỉnh sửa kỹ thuật và thông số mặc định Claude đề xuất. Giữ repo private khi làm, tự chuyển public trước khi nộp. Đổi ý cho phép ảnh UI tạo bằng Yonsepo, trước đó brief cấm ảnh AI. Giới hạn code chỉ gồm cơ chế chính, mốc ban đầu khoảng 3.000–4.000 dòng. Thực tế khoảng 4.700 dòng không tính test, vì thêm Level Lab, CLI benchmark, bản Android và web |
 | Core: luật chơi, JSON, lưu ván | Claude Opus 5.5 | Viết mã và test .NET. GPT-6 Astra được giao trước nhưng hết hạn mức nên không làm được | Chốt luật trong brief: 3 tim, 2 Hint, 1 Freeze 10 giây, đồng hồ đếm ngược |
 | Solver, độ khó, bộ sinh màn, 12 màn | Claude Opus 5.5 | Viết solver tham lam, điểm độ khó, bộ sinh màn dựng ngược, chọn seed cho campaign | Chốt trong brief: solver tham lam, hai điểm độ khó tách riêng, nhãn chỉ dựa vào cấu trúc, bộ sinh màn theo seed |
 | CLI và benchmark 200 màn | Claude Opus 5.5 | Viết CLI, bot chơi thử, benchmark | Chốt trong brief: benchmark 200 màn không lọc theo điểm, bot không biết điểm |
@@ -34,7 +34,7 @@ Nhật ký chi tiết của từng việc nằm ở bên dưới.
 - Generator theo seed với PRNG số nguyên, kiểm bằng SHA-256 trên .NET và Unity.
 - 12 màn campaign, benchmark 200 màn không lọc theo điểm, đối chiếu với bot không biết điểm.
 - Mũi tên và hiệu ứng trên bàn dựng bằng mesh. Ảnh UI tạo bằng AI qua Yonsepo (đổi lúc khoảng 01:18, trước đó brief cấm ảnh AI).
-- Mã tự viết khoảng 3.000 đến 4.000 dòng C#, không tính test.
+- Mã tự viết khoảng 3.000 đến 4.000 dòng C#, không tính test. Thực tế khoảng 4.700 dòng: Core 1.826, Game 1.869, Editor 435, CLI 593.
 
 ### Agent tự quyết định
 
