@@ -21,6 +21,19 @@ namespace ArrowEscape.Editor
 
         public static void AndroidSmoke() => BuildAndroid("Builds/ArrowEscapeSmoke.apk", "ARROW_SMOKE");
 
+        /// <summary>
+        /// Portrait page from Assets/WebGLTemplates/ArrowEscape. Gzip with the decompression fallback, because static
+        /// hosts such as GitHub Pages do not send the Content-Encoding header Unity's compressed files need.
+        /// </summary>
+        [MenuItem("Tools/Arrow Escape/Build Web")]
+        public static void Web()
+        {
+            PlayerSettings.WebGL.template = "PROJECT:ArrowEscape";
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            Build(BuildTarget.WebGL, "Builds/Web");
+        }
+
         private static void BuildAndroid(string path, params string[] defines)
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
